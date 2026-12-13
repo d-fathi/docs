@@ -38,7 +38,7 @@ Symbol
 .. figure:: /_static/images/symbols/CCCS_symbol.svg
    :alt: Current-Controlled Current Source (CCCS) symbol
    :align: center
-   :width: 213px
+   :width: 238px
 
    Current-Controlled Current Source (CCCS) symbol as displayed in the PyAMS application.
 

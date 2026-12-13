@@ -55,7 +55,7 @@ Symbol
 .. figure:: /_static/images/symbols/DACClocked_symbol.svg
    :alt: DAC Clocked symbol
    :align: center
-   :width: 306px
+   :width: 328px
 
    DAC Clocked symbol as displayed in the PyAMS application.
 

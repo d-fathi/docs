@@ -75,7 +75,7 @@ Symbol
 .. figure:: /_static/images/symbols/DigitalClock_symbol.svg
    :alt: Digital Clock symbol
    :align: center
-   :width: 267px
+   :width: 270px
 
    Digital Clock symbol as displayed in the PyAMS application.
 

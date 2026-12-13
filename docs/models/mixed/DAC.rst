@@ -34,7 +34,7 @@ Symbol
 .. figure:: /_static/images/symbols/DAC_symbol.svg
    :alt: DAC symbol
    :align: center
-   :width: 306px
+   :width: 328px
 
    DAC symbol as displayed in the PyAMS application.
 

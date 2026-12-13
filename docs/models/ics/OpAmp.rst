@@ -61,7 +61,7 @@ Symbol
 .. figure:: /_static/images/symbols/OpAmp_symbol.svg
    :alt: OpAmp symbol
    :align: center
-   :width: 261px
+   :width: 266px
 
    OpAmp symbol as displayed in the PyAMS application.
 

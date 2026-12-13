@@ -97,7 +97,7 @@ Symbol
 .. figure:: /_static/images/symbols/PMOS4terminal_symbol.svg
    :alt: PMOS 4 terminal symbol
    :align: center
-   :width: 226px
+   :width: 222px
 
    PMOS 4 terminal symbol as displayed in the PyAMS application.
 

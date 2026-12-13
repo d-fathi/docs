@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/SevenSegmentDecoder_symbol.svg
    :alt: Seven Segment Decoder symbol
    :align: center
-   :width: 336px
+   :width: 369px
 
    Seven Segment Decoder symbol as displayed in the PyAMS application.
 

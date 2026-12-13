@@ -69,7 +69,7 @@ Symbol
 .. figure:: /_static/images/symbols/PJFET_symbol.svg
    :alt: PJFET symbol
    :align: center
-   :width: 180px
+   :width: 177px
 
    PJFET symbol as displayed in the PyAMS application.
 

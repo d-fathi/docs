@@ -38,7 +38,7 @@ Symbol
 .. figure:: /_static/images/symbols/VCCS_symbol.svg
    :alt: Voltage-Controlled Current Source (VCCS) symbol
    :align: center
-   :width: 207px
+   :width: 226px
 
    Voltage-Controlled Current Source (VCCS) symbol as displayed in the PyAMS application.
 

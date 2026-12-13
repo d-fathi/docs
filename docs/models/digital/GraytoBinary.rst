@@ -23,7 +23,7 @@ Symbol
 .. figure:: /_static/images/symbols/GraytoBinary_symbol.svg
    :alt: Gray to Binary symbol
    :align: center
-   :width: 336px
+   :width: 361px
 
    Gray to Binary symbol as displayed in the PyAMS application.
 

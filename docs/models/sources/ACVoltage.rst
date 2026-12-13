@@ -45,7 +45,7 @@ Symbol
 .. figure:: /_static/images/symbols/ACVoltage_symbol.svg
    :alt: AC voltage source symbol
    :align: center
-   :width: 180px
+   :width: 176px
 
    AC voltage source symbol as displayed in the PyAMS application.
 

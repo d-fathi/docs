@@ -59,7 +59,7 @@ Symbol
 .. figure:: /_static/images/symbols/Comparator_symbol.svg
    :alt: Comparator symbol
    :align: center
-   :width: 261px
+   :width: 266px
 
    Comparator symbol as displayed in the PyAMS application.
 

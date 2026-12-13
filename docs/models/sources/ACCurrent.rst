@@ -45,7 +45,7 @@ Symbol
 .. figure:: /_static/images/symbols/ACCurrent_symbol.svg
    :alt: AC current source symbol
    :align: center
-   :width: 163px
+   :width: 160px
 
    AC current source symbol as displayed in the PyAMS application.
 

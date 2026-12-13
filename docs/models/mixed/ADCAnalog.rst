@@ -55,7 +55,7 @@ Symbol
 .. figure:: /_static/images/symbols/ADCAnalog_symbol.svg
    :alt: ADC Analog symbol
    :align: center
-   :width: 306px
+   :width: 322px
 
    ADC Analog symbol as displayed in the PyAMS application.
 

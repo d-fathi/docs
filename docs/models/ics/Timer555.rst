@@ -63,7 +63,7 @@ Symbol
 .. figure:: /_static/images/symbols/Timer555_symbol.svg
    :alt: Timer 555 symbol
    :align: center
-   :width: 336px
+   :width: 346px
 
    Timer 555 symbol as displayed in the PyAMS application.
 

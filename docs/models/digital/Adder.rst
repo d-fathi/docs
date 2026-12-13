@@ -60,7 +60,7 @@ Symbol
 .. figure:: /_static/images/symbols/Adder_symbol.svg
    :alt: Adder symbol
    :align: center
-   :width: 336px
+   :width: 361px
 
    Adder symbol as displayed in the PyAMS application.
 

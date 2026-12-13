@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/Decoder_symbol.svg
    :alt: Decoder symbol
    :align: center
-   :width: 336px
+   :width: 361px
 
    Decoder symbol as displayed in the PyAMS application.
 

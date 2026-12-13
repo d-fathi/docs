@@ -63,7 +63,7 @@ Symbol
 .. figure:: /_static/images/symbols/UJT_symbol.svg
    :alt: UJT symbol
    :align: center
-   :width: 204px
+   :width: 200px
 
    UJT symbol as displayed in the PyAMS application.
 

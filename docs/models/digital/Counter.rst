@@ -72,7 +72,7 @@ Symbol
 .. figure:: /_static/images/symbols/Counter_symbol.svg
    :alt: Counter symbol
    :align: center
-   :width: 306px
+   :width: 319px
 
    Counter symbol as displayed in the PyAMS application.
 

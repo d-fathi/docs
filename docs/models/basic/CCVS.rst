@@ -38,7 +38,7 @@ Symbol
 .. figure:: /_static/images/symbols/CCVS_symbol.svg
    :alt: Current-Controlled Voltage Source (CCVS) symbol
    :align: center
-   :width: 213px
+   :width: 238px
 
    Current-Controlled Voltage Source (CCVS) symbol as displayed in the PyAMS application.
 

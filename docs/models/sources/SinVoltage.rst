@@ -49,7 +49,7 @@ Symbol
 .. figure:: /_static/images/symbols/SinVoltage_symbol.svg
    :alt: Sine wave voltage source symbol
    :align: center
-   :width: 174px
+   :width: 170px
 
    Sine wave voltage source symbol as displayed in the PyAMS application.
 

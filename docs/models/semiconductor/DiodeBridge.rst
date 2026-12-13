@@ -42,7 +42,7 @@ Symbol
 .. figure:: /_static/images/symbols/DiodeBridge_symbol.svg
    :alt: Diode Bridge symbol
    :align: center
-   :width: 312px
+   :width: 313px
 
    Diode Bridge symbol as displayed in the PyAMS application.
 

@@ -68,7 +68,7 @@ Symbol
 .. figure:: /_static/images/symbols/LFSR_symbol.svg
    :alt: LFSR symbol
    :align: center
-   :width: 336px
+   :width: 351px
 
    LFSR symbol as displayed in the PyAMS application.
 

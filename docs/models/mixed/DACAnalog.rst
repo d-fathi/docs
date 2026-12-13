@@ -51,7 +51,7 @@ Symbol
 .. figure:: /_static/images/symbols/DACAnalog_symbol.svg
    :alt: DAC Analog symbol
    :align: center
-   :width: 306px
+   :width: 328px
 
    DAC Analog symbol as displayed in the PyAMS application.
 

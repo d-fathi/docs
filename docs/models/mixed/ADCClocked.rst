@@ -59,7 +59,7 @@ Symbol
 .. figure:: /_static/images/symbols/ADCClocked_symbol.svg
    :alt: ADC Clocked symbol
    :align: center
-   :width: 306px
+   :width: 322px
 
    ADC Clocked symbol as displayed in the PyAMS application.
 

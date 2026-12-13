@@ -60,7 +60,7 @@ Symbol
 .. figure:: /_static/images/symbols/PriorityEncoder_symbol.svg
    :alt: Priority Encoder symbol
    :align: center
-   :width: 336px
+   :width: 361px
 
    Priority Encoder symbol as displayed in the PyAMS application.
 

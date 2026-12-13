@@ -97,7 +97,7 @@ Symbol
 .. figure:: /_static/images/symbols/NMOS4terminal_symbol.svg
    :alt: NMOS 4 terminal symbol
    :align: center
-   :width: 211px
+   :width: 207px
 
    NMOS 4 terminal symbol as displayed in the PyAMS application.
 

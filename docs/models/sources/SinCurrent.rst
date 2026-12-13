@@ -49,7 +49,7 @@ Symbol
 .. figure:: /_static/images/symbols/SinCurrent_symbol.svg
    :alt: Sine wave current source symbol
    :align: center
-   :width: 172px
+   :width: 169px
 
    Sine wave current source symbol as displayed in the PyAMS application.
 

@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/ParityGenerator_symbol.svg
    :alt: Parity Generator symbol
    :align: center
-   :width: 336px
+   :width: 349px
 
    Parity Generator symbol as displayed in the PyAMS application.
 
