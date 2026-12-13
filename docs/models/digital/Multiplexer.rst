@@ -60,7 +60,7 @@ Symbol
 .. figure:: /_static/images/symbols/Multiplexer_symbol.svg
    :alt: Multiplexer symbol
    :align: center
-   :width: 349px
+   :width: 336px
 
    Multiplexer symbol as displayed in the PyAMS application.
 

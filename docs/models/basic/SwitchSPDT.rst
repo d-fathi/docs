@@ -50,7 +50,7 @@ Symbol
 .. figure:: /_static/images/symbols/SwitchSPDT_symbol.svg
    :alt: Switch SPDT symbol
    :align: center
-   :width: 313px
+   :width: 306px
 
    Switch SPDT symbol as displayed in the PyAMS application.
 

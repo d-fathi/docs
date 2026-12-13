@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/TFlipFlop_symbol.svg
    :alt: T Flip-Flop symbol
    :align: center
-   :width: 337px
+   :width: 336px
 
    T Flip-Flop symbol as displayed in the PyAMS application.
 

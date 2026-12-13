@@ -69,7 +69,7 @@ Symbol
 .. figure:: /_static/images/symbols/RelaySPST_symbol.svg
    :alt: Relay SPST symbol
    :align: center
-   :width: 400px
+   :width: 408px
 
    Relay SPST symbol as displayed in the PyAMS application.
 

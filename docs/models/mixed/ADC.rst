@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/ADC_symbol.svg
    :alt: ADC symbol
    :align: center
-   :width: 322px
+   :width: 306px
 
    ADC symbol as displayed in the PyAMS application.
 

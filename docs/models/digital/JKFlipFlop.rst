@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/JKFlipFlop_symbol.svg
    :alt: JK Flip-Flop symbol
    :align: center
-   :width: 337px
+   :width: 336px
 
    JK Flip-Flop symbol as displayed in the PyAMS application.
 

@@ -60,7 +60,7 @@ Symbol
 .. figure:: /_static/images/symbols/Demultiplexer_symbol.svg
    :alt: Demultiplexer symbol
    :align: center
-   :width: 361px
+   :width: 336px
 
    Demultiplexer symbol as displayed in the PyAMS application.
 

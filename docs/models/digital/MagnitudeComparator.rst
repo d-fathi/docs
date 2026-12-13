@@ -60,7 +60,7 @@ Symbol
 .. figure:: /_static/images/symbols/MagnitudeComparator_symbol.svg
    :alt: Magnitude Comparator symbol
    :align: center
-   :width: 349px
+   :width: 336px
 
    Magnitude Comparator symbol as displayed in the PyAMS application.
 

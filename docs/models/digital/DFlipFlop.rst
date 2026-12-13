@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/DFlipFlop_symbol.svg
    :alt: D Flip-Flop symbol
    :align: center
-   :width: 307px
+   :width: 306px
 
    D Flip-Flop symbol as displayed in the PyAMS application.
 

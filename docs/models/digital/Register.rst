@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/Register_symbol.svg
    :alt: Register symbol
    :align: center
-   :width: 361px
+   :width: 336px
 
    Register symbol as displayed in the PyAMS application.
 

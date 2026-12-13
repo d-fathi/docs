@@ -64,7 +64,7 @@ Symbol
 .. figure:: /_static/images/symbols/ShiftRegister_symbol.svg
    :alt: Shift Register symbol
    :align: center
-   :width: 351px
+   :width: 336px
 
    Shift Register symbol as displayed in the PyAMS application.
 
