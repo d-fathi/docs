@@ -56,6 +56,5 @@ There is no project file. The **folder of the open file is the project**:
 The VS Code extension
 ---------------------
 
-The same editor is available as an extension of Visual Studio Code. It has the same files and the same
-features; the panels float over the drawing instead of being docked, and the plot dialog uses the
-*VS Code theme* where the application has a *Local theme*.
+The same editor is available as an extension of Visual Studio Code. It uses the same files (``.dcs`` and ``.sym``).
+The plot dialog uses the *VS Code theme* where the application has a *Local theme*.
