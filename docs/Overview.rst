@@ -1,44 +1,55 @@
 Overview
 ========
 
-**PyAMS** (*Python for Analog and Mixed Signals*) is an open-source computer-aided design (CAD)
-system for Python-based circuit simulation. It is built on the ``pyams_lib`` library, which
-simplifies the **simulation of electronic circuits** and the **modeling of analog elements**, and it
-adds a graphical environment with custom-designed symbols.
+**PyAMS** (*Python for Analog and Mixed Signals*) is a free and open-source system for designing and simulating
+analog and mixed-signal circuits with Python. You can draw a circuit, simulate it and look at the waveforms in the
+**PyAMS software**, or write the circuit and its models in Python.
 
-Two ways to use PyAMS
----------------------
+PyAMS software
+--------------
 
-There are two ways to use PyAMS:
+The PyAMS software is the main way to use PyAMS. It is a desktop application for Windows and Linux with:
 
-* as a **Python library** (``pyams-lib``), installed with pip, or
-* inside the **CAD system** (the PyAMS application or the VS Code extension).
+* a **schematic editor** and a **symbol editor**, with a library of 90+ symbols (basic elements, sources,
+  semiconductors, analog ICs, digital and mixed-signal blocks);
+* **DC, transient and AC analyses**, with interactive waveforms and a logic viewer for digital signals and buses;
+* a **live simulation** with switches, sliders, LEDs, gauges and scopes;
+* a **Python editor** for the models, and a **Python Manager** that installs a private Python;
+* 41 ready-to-run demos.
+
+It already contains the ``pyams`` library, so nothing has to be installed with pip. See :doc:`software/index`.
+
+Other ways to use PyAMS
+-----------------------
+
+The software covers most needs. These two options are for people who prefer to work in VS Code or in their own
+Python scripts.
 
 .. list-table::
    :header-rows: 1
    :widths: 20 40 40
 
    * -
+     - VS Code extension
      - Python library
-     - CAD system
    * - **What it is**
+     - the CAD editor of the software, inside Visual Studio Code
      - the ``pyams-lib`` package, used from your own Python scripts
-     - the PyAMS application, or the PyAMS extension for VS Code
    * - **Install**
+     - from the VS Code Extensions view (search "PyAMS")
      - ``pip install pyams-lib``
-     - download from https://pyams.sf.net, or install the extension in VS Code
    * - **You work with**
+     - schematics, symbols and a waveform viewer, next to your Python files
      - Python code: models, circuit, analysis
-     - schematics, symbols and a waveform viewer
    * - **Results**
-     - NumPy arrays, ``matplotlib`` plots
      - interactive Plotly waveforms
+     - NumPy arrays and ``matplotlib`` plots
    * - **The library**
-     - installed by pip
      - already included (only ``numpy`` and ``matplotlib`` are needed)
+     - installed by pip
 
-Both use the same ``pyams`` library and the same models, so a model written for one works in the other.
-See :doc:`installation` for the details, and :doc:`software/index` for the guide of the PyAMS software.
+All of them use the same ``pyams`` library and the same models, so a model written for one works in the others.
+See :doc:`installation` for the details.
 
 Key features
 ------------
@@ -53,17 +64,15 @@ Key features
 - **Interactive visualization** of the results with a Plotly-based waveform viewer, or with
   ``matplotlib`` when working directly in Python.
 - **Digital and mixed-signal:** gates, flip-flops, counters, ADC and DAC, with bus support and a logic waveform viewer.
-- **Behavioral modeling:** write your own analog elements as Python classes and use them in custom circuit designs.
-- **Easy to use:** a simple interface for engineers, researchers and students, with robust
-  simulation of analog and mixed-signal systems.
+- **Behavioral modeling:** write your own elements as Python classes and use them in custom circuit designs.
 
-Related projects
-----------------
+Links
+-----
 
+* Website and downloads: https://pyams.sf.net
 * Documentation: https://pyams-lib.readthedocs.io/
 * Source code: https://github.com/d-fathi/PyAMS
 * Package on PyPI: https://pypi.org/project/pyams-lib/
-* Circuit design with a graphical (CAD) front-end: https://pyams.sf.net/
 
 License
 -------

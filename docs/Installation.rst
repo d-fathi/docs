@@ -1,26 +1,54 @@
 Installation
 ============
 
-There are two ways to use PyAMS:
+PyAMS can be used in three ways. The software is the one to start with:
 
-* as a **Python library** (``pyams-lib``), installed with pip, or
-* inside the **CAD system** (the PyAMS application or the VS Code extension).
+* the **PyAMS software**, a desktop application with everything included;
+* the **extension for VS Code**, for people who prefer to work in VS Code;
+* the **Python library** ``pyams-lib``, for people who prefer their own Python scripts.
 
 Requirements
 ------------
 
-* Python 3.8 or later (CPython or PyPy), on Linux, Windows or macOS
-* `NumPy <https://numpy.org>`_ and `Matplotlib <https://matplotlib.org>`_
+* **Software:** Windows 10/11 (x64) or Linux (x64), and Python 3 with ``numpy`` and ``matplotlib``
+  (the software can install them for you).
+* **Library:** Python 3.8 or later (CPython or PyPy), on Linux, Windows or macOS, with
+  `NumPy <https://numpy.org>`_ 1.20 or later and `Matplotlib <https://matplotlib.org>`_ 3.3 or later.
 
-Install as a Python library
----------------------------
+PyAMS software
+--------------
+
+1. Download PyAMS from https://pyams.sf.net.
+2. On Windows, run the installer, or use the portable version. On Linux, use the AppImage or the ``.deb`` package.
+3. Start PyAMS and check the Python shown in the status bar. See :doc:`software/getting_started`.
+
+The software already includes the ``pyams`` library, so you do **not** need to install it with pip. It only needs
+Python with ``numpy`` and ``matplotlib``. If you have no Python, or you prefer not to change your system Python, the
+:doc:`Python Manager <software/python_manager>` installs a private one with these packages. If something goes wrong,
+see :doc:`software/troubleshooting`.
+
+Other ways to use PyAMS
+-----------------------
+
+VS Code extension
+^^^^^^^^^^^^^^^^^
+
+Install it from the VS Code Extensions view (search "PyAMS"), or from the
+`Marketplace page <https://marketplace.visualstudio.com/items?itemName=PyAMS.PyAMS>`_. Like the software, it already
+includes the ``pyams`` library and needs Python with ``numpy`` and ``matplotlib``:
+
+.. code-block:: sh
+
+    pip install numpy matplotlib
+
+Python library
+^^^^^^^^^^^^^^
 
 .. code-block:: sh
 
     pip install pyams-lib
 
-NumPy and Matplotlib are installed automatically. The names ``pyams-lib`` and ``pyams_lib``
-are equivalent for pip.
+NumPy and Matplotlib are installed automatically. The names ``pyams-lib`` and ``pyams_lib`` are equivalent for pip.
 
 To upgrade to the latest version:
 
@@ -28,8 +56,7 @@ To upgrade to the latest version:
 
     pip install --upgrade pyams-lib
 
-Use a virtual environment (recommended)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Use a virtual environment (recommended):
 
 .. code-block:: sh
 
@@ -37,24 +64,7 @@ Use a virtual environment (recommended)
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install pyams-lib
 
-Install the CAD system
-----------------------
-
-The CAD system lets you design circuits (schematic capture), design symbols and run simulations.
-Choose one of the following:
-
-1. **PyAMS application:** download it from https://pyams.sf.net (see :doc:`software/getting_started`).
-2. **PyAMS extension for VS Code:** install it from the VS Code Extensions view.
-
 .. note::
 
-   The PyAMS application and the VS Code extension already include the ``pyams`` library,
-   so you do **not** need to install it with pip. You only need Python with the
-   ``numpy`` and ``matplotlib`` packages:
-
-   .. code-block:: sh
-
-       pip install numpy matplotlib
-
-   The application can also install a private Python with these packages for you: see
-   :doc:`software/python_manager`.
+   The version of ``pyams-lib`` on PyPI can be older than the library inside the software. See
+   :doc:`software/versions`.
