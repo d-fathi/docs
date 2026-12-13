@@ -69,7 +69,7 @@ Symbol
 .. figure:: /_static/images/symbols/NJFET_symbol.svg
    :alt: NJFET symbol
    :align: center
-   :width: 220px
+   :width: 189px
 
    NJFET symbol as displayed in the PyAMS application.
 

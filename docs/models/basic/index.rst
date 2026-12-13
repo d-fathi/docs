@@ -1,40 +1,98 @@
 Basic
 =====
 
-Passive elements and controlled sources.
+Passive elements, dependent sources, transformer, transmission line, switches and relays.
 
-============================================= ==========================================
-Model                                         Class
-============================================= ==========================================
-Resistor                                      :doc:`Resistor <Resistor>`
-Capacitor                                     :doc:`Capacitor <Capacitor>`
-Inductor                                      :doc:`Inductor <Inductor>`
-Inductor with Initial Current                 :doc:`InductorIc <InductorIc>`
-Capacitor with Initial Voltage                :doc:`CapacitorIc <CapacitorIc>`
-Conductor                                     :doc:`Conductor <Conductor>`
-Voltage-Controlled Voltage Source (VCVS)      :doc:`VCVS <VCVS>`
-Voltage-Controlled Current Source (VCCS)      :doc:`VCCS <VCCS>`
-Current-Controlled Voltage Source (CCVS)      :doc:`CCVS <CCVS>`
-Current-Controlled Current Source (CCCS)      :doc:`CCCS <CCCS>`
-Nonlinear Resistance                          :doc:`NonlinearResistance <NonlinearResistance>`
-Transformer                                   :doc:`Transformer <Transformer>`
-Transmission Line                             :doc:`TransmissionLine <TransmissionLine>`
-============================================= ==========================================
+The elements are listed in the order of the symbols library of the PyAMS software.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Symbol
+     - Model class
+     - Page
+   * - Resistor
+     - ``Resistor``
+     - :doc:`Resistor`
+   * - Capacitor
+     - ``Capacitor``
+     - :doc:`Capacitor`
+   * - Inductor
+     - ``Inductor``
+     - :doc:`Inductor`
+   * - CapacitorIc
+     - ``CapacitorIc``
+     - :doc:`CapacitorIc`
+   * - InductorIc
+     - ``InductorIc``
+     - :doc:`InductorIc`
+   * - Conductor
+     - ``Conductor``
+     - :doc:`Conductor`
+   * - CCCS
+     - ``CCCS``
+     - :doc:`CCCS`
+   * - VCCS
+     - ``VCCS``
+     - :doc:`VCCS`
+   * - CCVS
+     - ``CCVS``
+     - :doc:`CCVS`
+   * - VCVS
+     - ``VCVS``
+     - :doc:`VCVS`
+   * - Nonlinear Resistance
+     - ``NonlinearResistance``
+     - :doc:`NonlinearResistance`
+   * - Transmission Line
+     - ``TransmissionLine``
+     - :doc:`TransmissionLine`
+   * - Transformer
+     - ``Transformer``
+     - :doc:`Transformer`
+   * - Relay SPST
+     - ``Relay``
+     - :doc:`RelaySPST`
+   * - Relay SPDT
+     - ``Relay``
+     - :doc:`RelaySPDT`
+   * - Switch
+     - ``Switch``
+     - :doc:`Switch`
+   * - SwitchV
+     - ``SwitchV``
+     - :doc:`SwitchV`
+   * - SwitchI
+     - ``SwitchI``
+     - :doc:`SwitchI`
+   * - Switch SPST
+     - ``SwitchSPST``
+     - :doc:`SwitchSPST`
+   * - Switch SPDT
+     - ``SwitchSPDT``
+     - :doc:`SwitchSPDT`
 
 .. toctree::
    :hidden:
-   :maxdepth: 1
 
    Resistor
    Capacitor
    Inductor
-   InductorIc
    CapacitorIc
+   InductorIc
    Conductor
-   VCVS
+   CCCS
    VCCS
    CCVS
-   CCCS
+   VCVS
    NonlinearResistance
-   Transformer
    TransmissionLine
+   Transformer
+   RelaySPST
+   RelaySPDT
+   Switch
+   SwitchV
+   SwitchI
+   SwitchSPST
+   SwitchSPDT

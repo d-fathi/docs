@@ -61,7 +61,7 @@ Symbol
 .. figure:: /_static/images/symbols/NPN_symbol.svg
    :alt: NPN symbol
    :align: center
-   :width: 220px
+   :width: 160px
 
    NPN symbol as displayed in the PyAMS application.
 

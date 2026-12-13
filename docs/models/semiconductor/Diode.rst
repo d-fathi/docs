@@ -45,7 +45,7 @@ Symbol
 .. figure:: /_static/images/symbols/Diode_symbol.svg
    :alt: Diode symbol
    :align: center
-   :width: 260px
+   :width: 171px
 
    Diode symbol as displayed in the PyAMS application.
 

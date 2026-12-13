@@ -1,11 +1,53 @@
-DiodeBridge
-===========
+Diode Bridge
+============
 
 .. code-block:: python
 
     from pyams.models import DiodeBridge
 
-    X1 = DiodeBridge(ac1, ac2, plus, minus)
+    B1 = DiodeBridge("ac1", "ac2", "plus", "minus")
+
+Terminals
+---------
+
+``DiodeBridge(ac1, ac2, plus, minus)``
+
+Parameters
+----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 18 18 46
+
+   * - Name
+     - Default
+     - Unit
+     - Description
+   * - ``Iss``
+     - 1e-15
+     - A
+     - Saturation current
+   * - ``Vt``
+     - 0.025
+     - V
+     - Thermal voltage
+   * - ``n``
+     - 1
+     - –
+     - The ideality factor
+
+Symbol
+------
+
+.. figure:: /_static/images/symbols/DiodeBridge_symbol.svg
+   :alt: Diode Bridge symbol
+   :align: center
+   :width: 312px
+
+   Diode Bridge symbol as displayed in the PyAMS application.
+
+Description
+-----------
 
 .. code-block:: text
 
@@ -26,26 +68,43 @@ DiodeBridge
     Their currents can be recorded, e.g. setOutPuts("B1.D1.I").
     Output voltage: V(plus,minus) = |V(ac1,ac2)| - 2*Vd.
 
-Parameters
-----------
+Source Code
+-----------
 
-.. list-table::
-   :header-rows: 1
-   :widths: 18 18 12 52
+.. code-block:: python
 
-   * - Name
-     - Default
-     - Unit
-     - Description
-   * - ``Iss``
-     - ``1e-15``
-     - A
-     - Saturation current
-   * - ``Vt``
-     - ``0.025``
-     - V
-     - Thermal voltage
-   * - ``n``
-     - ``1``
-     - –
-     - The ideality factor
+    from pyams.lib import model, param
+    from pyams.models.Diode import Diode
+
+
+    class DiodeBridge(model):
+        """
+        Full-wave diode bridge rectifier built from four Diode sub-models
+        (described in subcircuit()).
+
+        Terminals:
+            ac1, ac2 : AC input terminals.
+            plus     : positive DC output.
+            minus    : negative DC output.
+
+        Parameters (shared by the four diodes):
+            Iss (param): Saturation current (default: 1.0e-15 A).
+            Vt  (param): Thermal voltage (default: 0.025 V).
+            n   (param): Ideality factor (default: 1).
+
+        Sub-models: D1 (ac1->plus), D2 (ac2->plus), D3 (minus->ac1), D4 (minus->ac2).
+        Their currents can be recorded, e.g. setOutPuts("B1.D1.I").
+        Output voltage: V(plus,minus) = |V(ac1,ac2)| - 2*Vd.
+        """
+        def __init__(self, ac1, ac2, plus, minus):
+            self.ac1, self.ac2, self.plus, self.minus = ac1, ac2, plus, minus
+            self.Iss = param(1.0e-15, 'A', 'Saturation current')
+            self.Vt = param(0.025, 'V', 'Thermal voltage')
+            self.n = param(1, ' ', 'The ideality factor')
+
+        def subcircuit(self):
+            p = dict(Iss=self.Iss, Vt=self.Vt, n=self.n)
+            self.add("D1", Diode(self.ac1, self.plus), **p)
+            self.add("D2", Diode(self.ac2, self.plus), **p)
+            self.add("D3", Diode(self.minus, self.ac1), **p)
+            self.add("D4", Diode(self.minus, self.ac2), **p)

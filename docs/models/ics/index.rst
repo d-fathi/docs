@@ -3,18 +3,28 @@ Analog ICs
 
 Operational amplifier, comparator and 555 timer.
 
-============================================= ==========================================
-Model                                         Class
-============================================= ==========================================
-Operational Amplifier                         :doc:`OpAmp <OpAmp>`
-Comparator                                    :doc:`Comparator <Comparator>`
-555 Timer                                     :doc:`Timer555 <Timer555>`
-============================================= ==========================================
+The elements are listed in the order of the symbols library of the PyAMS software.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Symbol
+     - Model class
+     - Page
+   * - OpAmp
+     - ``OpAmp``
+     - :doc:`OpAmp`
+   * - Timer 555
+     - ``Timer555``
+     - :doc:`Timer555`
+   * - Comparator
+     - ``Comparator``
+     - :doc:`Comparator`
 
 .. toctree::
    :hidden:
-   :maxdepth: 1
 
    OpAmp
-   Comparator
    Timer555
+   Comparator

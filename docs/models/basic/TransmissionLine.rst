@@ -51,7 +51,7 @@ Symbol
 .. figure:: /_static/images/symbols/TransmissionLine_symbol.svg
    :alt: Transmission line symbol
    :align: center
-   :width: 260px
+   :width: 246px
 
    Transmission line symbol as displayed in the PyAMS application.
 

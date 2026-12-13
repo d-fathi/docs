@@ -1,14 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="84 22 58 66" width="580" height="660">
-  <rect x="84" y="22" width="58" height="66" fill="white"/>
-  <polyline points="105,30 105,40" fill="none" stroke="rgb(255,0,0)" stroke-width="1"/>
-  <polyline points="105,80 105,70" fill="none" stroke="rgb(255,0,0)" stroke-width="1"/>
-  <rect x="102" y="27" width="6" height="6" fill="none" stroke="rgb(0,200,0)" stroke-width="1"/>
-  <rect x="102" y="77" width="6" height="6" fill="none" stroke="rgb(0,200,0)" stroke-width="1"/>
-  <circle cx="105" cy="55" r="15" fill="rgb(255,255,127)" stroke="rgb(33,150,243)" stroke-width="1"/>
-  <polyline points="105,45 105,65" fill="none" stroke="rgb(33,150,243)" stroke-width="1"/>
-  <polyline points="105,65 108,60" fill="none" stroke="rgb(33,150,243)" stroke-width="1"/>
-  <polyline points="105,65 102,60" fill="none" stroke="rgb(33,150,243)" stroke-width="1"/>
-  <text x="111" y="35" font-family="'Times New Roman', serif" font-size="6" fill="black" >p</text>
-  <text x="111" y="82" font-family="'Times New Roman', serif" font-size="6" fill="black" >n</text>
-  <text x="125" y="57" font-family="'Times New Roman', serif" font-size="7" fill="rgb(17,162,41)" >I1</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82.0 19.0 58.5 72.0" width="292" height="360" font-family="Times New Roman, serif">
+<rect x="82.0" y="19.0" width="58.5" height="72.0" fill="white"/>
+<g points="105,30 105,40 " name="pin" type="simple"><polyline points="105,30 105,40 " style="stroke: rgb(255, 0, 0); stroke-width: 1px;"></polyline><rect width="6" height="6" x="102" y="27" style="stroke: rgb(0, 255, 0); fill: none; stroke-width: 1px;"></rect><text r="0" x="103" y="42" transform="rotate(90 103 42)" style="font-size: 7px; font-family: &quot;Times New Roman&quot;; fill: rgb(0, 0, 0);">p</text></g><g points="105,80 105,70 " name="pin" type="simple"><polyline points="105,80 105,70 " style="stroke: rgb(255, 0, 0); stroke-width: 1px;"></polyline><rect width="6" height="6" x="102" y="77" style="stroke: rgb(0, 255, 0); fill: none; stroke-width: 1px;"></rect><text r="0" x="103" y="68" transform="rotate(90 103 68)" style="font-size: 7px; font-family: &quot;Times New Roman&quot;; fill: rgb(0, 0, 0);">n</text></g><text name="ref" x="125" y="57" r="0" transform="rotate(0 125 57)" style="fill: rgb(17, 162, 41); font-size: 9px; font-family: &quot;Times New Roman&quot;;">I1</text><ellipse name="ellipse" cx="105" cy="55" rx="15" ry="15" style="stroke: rgb(33, 150, 243); fill: rgb(255, 255, 127); stroke-width: 1px; filter: drop-shadow(rgba(0, 0, 0, 0.5) 2px 2px 4px);"></ellipse><polyline points="105,45 105,65 " name="polyline" style="stroke: rgb(33, 150, 243); fill: none; stroke-width: 1px;"></polyline><polyline points="105,65 108,60 " name="polyline" style="stroke: rgb(33, 150, 243); fill: none; stroke-width: 1px;"></polyline><polyline points="105,65 102,60 " name="polyline" style="stroke: rgb(33, 150, 243); fill: none; stroke-width: 1px;"></polyline>
 </svg>

@@ -65,7 +65,7 @@ Symbol
 .. figure:: /_static/images/symbols/NMOS_symbol.svg
    :alt: NMOS symbol
    :align: center
-   :width: 220px
+   :width: 193px
 
    NMOS symbol as displayed in the PyAMS application.
 

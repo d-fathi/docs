@@ -35,7 +35,7 @@ Symbol
 .. figure:: /_static/images/symbols/Inductor_symbol.svg
    :alt: Inductor symbol
    :align: center
-   :width: 200px
+   :width: 216px
 
    Inductor symbol as displayed in the PyAMS application.
 

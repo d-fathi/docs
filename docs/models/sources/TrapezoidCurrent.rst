@@ -65,7 +65,7 @@ Symbol
 .. figure:: /_static/images/symbols/TrapezoidCurrent_symbol.svg
    :alt: Trapezoid current source symbol
    :align: center
-   :width: 160px
+   :width: 175px
 
    Trapezoid current source symbol as displayed in the PyAMS application.
 

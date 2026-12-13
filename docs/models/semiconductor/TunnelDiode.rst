@@ -61,6 +61,16 @@ Parameters
      - F
      - Junction capacitance
 
+Symbol
+------
+
+.. figure:: /_static/images/symbols/TunnelDiode_symbol.svg
+   :alt: Tunnel Diode symbol
+   :align: center
+   :width: 171px
+
+   Tunnel Diode symbol as displayed in the PyAMS application.
+
 Description
 -----------
 

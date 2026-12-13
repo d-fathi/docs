@@ -50,7 +50,7 @@ Symbol
 .. figure:: /_static/images/symbols/PWLCurrent_symbol.svg
    :alt: PWL current source symbol
    :align: center
-   :width: 160px
+   :width: 169px
 
    PWL current source symbol as displayed in the PyAMS application.
 

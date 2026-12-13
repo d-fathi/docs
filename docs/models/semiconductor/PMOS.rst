@@ -65,7 +65,7 @@ Symbol
 .. figure:: /_static/images/symbols/PMOS_symbol.svg
    :alt: PMOS symbol
    :align: center
-   :width: 220px
+   :width: 196px
 
    PMOS symbol as displayed in the PyAMS application.
 

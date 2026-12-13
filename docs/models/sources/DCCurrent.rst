@@ -37,7 +37,7 @@ Symbol
 .. figure:: /_static/images/symbols/DCCurrent_symbol.svg
    :alt: DC current source symbol
    :align: center
-   :width: 160px
+   :width: 175px
 
    DC current source symbol as displayed in the PyAMS application.
 

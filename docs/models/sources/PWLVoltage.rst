@@ -50,7 +50,7 @@ Symbol
 .. figure:: /_static/images/symbols/PWLVoltage_symbol.svg
    :alt: PWL voltage source symbol
    :align: center
-   :width: 160px
+   :width: 174px
 
    PWL voltage source symbol as displayed in the PyAMS application.
 

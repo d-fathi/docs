@@ -61,7 +61,7 @@ Symbol
 .. figure:: /_static/images/symbols/PNP_symbol.svg
    :alt: PNP symbol
    :align: center
-   :width: 220px
+   :width: 160px
 
    PNP symbol as displayed in the PyAMS application.
 

@@ -53,6 +53,16 @@ Parameters
      - s
      - Output time constant
 
+Symbol
+------
+
+.. figure:: /_static/images/symbols/Comparator_symbol.svg
+   :alt: Comparator symbol
+   :align: center
+   :width: 261px
+
+   Comparator symbol as displayed in the PyAMS application.
+
 Description
 -----------
 

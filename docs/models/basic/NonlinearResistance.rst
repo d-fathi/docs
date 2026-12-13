@@ -37,7 +37,7 @@ Symbol
 .. figure:: /_static/images/symbols/NonlinearResistance_symbol.svg
    :alt: Nonlinear resistance symbol
    :align: center
-   :width: 260px
+   :width: 231px
 
    Nonlinear resistance symbol as displayed in the PyAMS application.
 

@@ -69,7 +69,7 @@ Symbol
 .. figure:: /_static/images/symbols/Conductor_symbol.svg
    :alt: Conductor symbol
    :align: center
-   :width: 260px
+   :width: 231px
 
    Conductor symbol as displayed in the PyAMS application.
 

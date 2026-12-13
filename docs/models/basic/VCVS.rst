@@ -38,7 +38,7 @@ Symbol
 .. figure:: /_static/images/symbols/VCVS_symbol.svg
    :alt: Voltage-Controlled Voltage Source (VCVS) symbol
    :align: center
-   :width: 260px
+   :width: 219px
 
    Voltage-Controlled Voltage Source (VCVS) symbol as displayed in the PyAMS application.
 

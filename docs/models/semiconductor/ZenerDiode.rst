@@ -57,6 +57,16 @@ Parameters
      - F
      - Junction capacitance
 
+Symbol
+------
+
+.. figure:: /_static/images/symbols/ZenerDiode_symbol.svg
+   :alt: Zener Diode symbol
+   :align: center
+   :width: 171px
+
+   Zener Diode symbol as displayed in the PyAMS application.
+
 Description
 -----------
 

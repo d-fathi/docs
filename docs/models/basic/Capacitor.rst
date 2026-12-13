@@ -35,7 +35,7 @@ Symbol
 .. figure:: /_static/images/symbols/Capacitor_symbol.svg
    :alt: Capacitor symbol
    :align: center
-   :width: 200px
+   :width: 160px
 
    Capacitor symbol as displayed in the PyAMS application.
 

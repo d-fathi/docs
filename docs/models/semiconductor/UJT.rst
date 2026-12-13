@@ -57,6 +57,16 @@ Parameters
      - F
      - Bar capacitance (internal node to B1)
 
+Symbol
+------
+
+.. figure:: /_static/images/symbols/UJT_symbol.svg
+   :alt: UJT symbol
+   :align: center
+   :width: 204px
+
+   UJT symbol as displayed in the PyAMS application.
+
 Description
 -----------
 

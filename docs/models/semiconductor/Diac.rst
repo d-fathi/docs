@@ -53,7 +53,7 @@ Symbol
 .. figure:: /_static/images/symbols/Diac_symbol.svg
    :alt: Diac symbol
    :align: center
-   :width: 260px
+   :width: 171px
 
    Diac symbol as displayed in the PyAMS application.
 

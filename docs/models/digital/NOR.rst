@@ -1,0 +1,105 @@
+NOR
+===
+
+.. code-block:: python
+
+    from pyams.models import NOR
+
+    U1 = NOR("a", "b", "y")
+
+Terminals
+---------
+
+``NOR(a, b, y)``
+
+Parameters
+----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 18 18 46
+
+   * - Name
+     - Default
+     - Unit
+     - Description
+   * - ``Voh``
+     - 5.0
+     - V
+     - Output high level
+   * - ``Vol``
+     - 0.0
+     - V
+     - Output low level
+   * - ``Vil``
+     - 0.3
+     - –
+     - Input low threshold (fraction of Voh - Vol)
+   * - ``Vih``
+     - 0.7
+     - –
+     - Input high threshold (fraction of Voh - Vol)
+   * - ``Rout``
+     - 100.0
+     - Ω
+     - Output resistance
+   * - ``Cout``
+     - 1e-11
+     - F
+     - Output capacitance
+   * - ``Tpd``
+     - 1e-08
+     - s
+     - Propagation delay
+
+The last seven parameters are the logic family, shared by all digital models (see :doc:`/modeling`).
+
+Symbol
+------
+
+.. figure:: /_static/images/symbols/NOR_symbol.svg
+   :alt: NOR symbol
+   :align: center
+   :width: 207px
+
+   NOR symbol as displayed in the PyAMS application.
+
+Description
+-----------
+
+.. code-block:: text
+
+    2-input NOR.  NOR(a, b, y).
+
+Source Code
+-----------
+
+.. code-block:: python
+
+    from pyams.lib import model, dsignal
+
+
+    class _Gate(model):
+        """Gate with the inputs A, B and the output Y (one bit each).  The output
+        follows the inputs after the propagation delay Tpd (inertial: pulses
+        shorter than Tpd are filtered out)."""
+        def _setup(self, ins, out):
+            self.A = dsignal('in', ins[0])
+            if len(ins) > 1:
+                self.B = dsignal('in', ins[1])
+            self.Y = dsignal('out', out)
+
+        def digital(self):
+            if hasattr(self, 'B'):
+                self.Y <<= self.logic(self.A, self.B) & 1
+            else:
+                self.Y <<= self.logic(self.A) & 1
+
+
+    class NOR(_Gate):
+        """2-input NOR.  NOR(a, b, y)."""
+        def __init__(self, a, b, y):
+            self._setup((a, b), y)
+
+        def logic(self, a, b):
+            return ~(a | b)

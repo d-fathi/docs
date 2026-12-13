@@ -35,7 +35,7 @@ Symbol
 .. figure:: /_static/images/symbols/Resistor_symbol.svg
    :alt: Resistor symbol
    :align: center
-   :width: 200px
+   :width: 231px
 
    Resistor symbol as displayed in the PyAMS application.
 

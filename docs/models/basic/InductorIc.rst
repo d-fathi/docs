@@ -39,7 +39,7 @@ Symbol
 .. figure:: /_static/images/symbols/InductorIc_symbol.svg
    :alt: Inductor with initial current symbol
    :align: center
-   :width: 200px
+   :width: 216px
 
    Inductor with initial current symbol as displayed in the PyAMS application.
 

@@ -57,6 +57,16 @@ Parameters
      - V
      - Reset threshold
 
+Symbol
+------
+
+.. figure:: /_static/images/symbols/Timer555_symbol.svg
+   :alt: Timer 555 symbol
+   :align: center
+   :width: 336px
+
+   Timer 555 symbol as displayed in the PyAMS application.
+
 Description
 -----------
 

@@ -1,7 +1,7 @@
 Models
 ======
 
-PyAMS ships more than 90 ready-made models: analog elements, sources, semiconductors, ICs, switches, Laplace blocks, and digital and mixed-signal models. Every model is a class of ``pyams.models``; it is created with the names of the nodes its terminals are connected to, and its parameters are set with ``setParams()``.
+PyAMS ships more than 90 ready-made models. Every model is a class of ``pyams.models``; it is created with the names of the nodes its terminals are connected to, and its parameters are set with ``setParams()``.
 
 .. code-block:: python
 
@@ -13,6 +13,8 @@ PyAMS ships more than 90 ready-made models: analog elements, sources, semiconduc
 
 ``help(Resistor)`` prints the documentation of a model, including its equations.
 
+Every page of this section has the same parts: the way to create the model, its terminals, its parameters, its symbol in the PyAMS software, a description and the source code. The groups and the elements are in the order of the symbols library of the PyAMS software.
+
 .. toctree::
    :maxdepth: 2
 
@@ -20,7 +22,6 @@ PyAMS ships more than 90 ready-made models: analog elements, sources, semiconduc
    sources/index
    semiconductor/index
    ics/index
-   switches/index
-   laplace/index
-   digital/index
    mixed/index
+   digital/index
+   other/index

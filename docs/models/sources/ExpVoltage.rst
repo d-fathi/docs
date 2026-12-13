@@ -57,7 +57,7 @@ Symbol
 .. figure:: /_static/images/symbols/ExpVoltage_symbol.svg
    :alt: Exp voltage source symbol
    :align: center
-   :width: 160px
+   :width: 177px
 
    Exp voltage source symbol as displayed in the PyAMS application.
 

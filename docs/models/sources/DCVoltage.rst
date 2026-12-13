@@ -37,7 +37,7 @@ Symbol
 .. figure:: /_static/images/symbols/DCVoltage_symbol.svg
    :alt: DC voltage source symbol
    :align: center
-   :width: 160px
+   :width: 180px
 
    DC voltage source symbol as displayed in the PyAMS application.
 

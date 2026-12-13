@@ -94,10 +94,10 @@ Parameters
 Symbol
 ------
 
-.. figure:: /_static/images/symbols/PMOS4_symbol.svg
+.. figure:: /_static/images/symbols/PMOS4terminal_symbol.svg
    :alt: PMOS 4 terminal symbol
    :align: center
-   :width: 240px
+   :width: 226px
 
    PMOS 4 terminal symbol as displayed in the PyAMS application.
 

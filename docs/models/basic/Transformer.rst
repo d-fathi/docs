@@ -46,7 +46,7 @@ Symbol
 .. figure:: /_static/images/symbols/Transformer_symbol.svg
    :alt: Transformer symbol
    :align: center
-   :width: 240px
+   :width: 246px
 
    Transformer symbol as displayed in the PyAMS application.
 

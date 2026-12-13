@@ -65,7 +65,7 @@ Symbol
 .. figure:: /_static/images/symbols/TrapezoidVoltage_symbol.svg
    :alt: Trapezoid voltage source symbol
    :align: center
-   :width: 160px
+   :width: 180px
 
    Trapezoid voltage source symbol as displayed in the PyAMS application.
 

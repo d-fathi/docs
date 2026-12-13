@@ -1,0 +1,104 @@
+Parity Generator
+================
+
+.. code-block:: python
+
+    from pyams.models import ParityGenerator
+
+    U1 = ParityGenerator("ins", "y")
+
+Terminals
+---------
+
+``ParityGenerator(ins, y, width=None)``
+
+Parameters
+----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 18 18 46
+
+   * - Name
+     - Default
+     - Unit
+     - Description
+   * - ``Odd``
+     - 0.0
+     - –
+     - 1 = odd parity
+   * - ``Voh``
+     - 5.0
+     - V
+     - Output high level
+   * - ``Vol``
+     - 0.0
+     - V
+     - Output low level
+   * - ``Vil``
+     - 0.3
+     - –
+     - Input low threshold (fraction of Voh - Vol)
+   * - ``Vih``
+     - 0.7
+     - –
+     - Input high threshold (fraction of Voh - Vol)
+   * - ``Rout``
+     - 100.0
+     - Ω
+     - Output resistance
+   * - ``Cout``
+     - 1e-11
+     - F
+     - Output capacitance
+   * - ``Tpd``
+     - 1e-08
+     - s
+     - Propagation delay
+
+The last seven parameters are the logic family, shared by all digital models (see :doc:`/modeling`).
+
+Symbol
+------
+
+.. figure:: /_static/images/symbols/ParityGenerator_symbol.svg
+   :alt: Parity Generator symbol
+   :align: center
+   :width: 336px
+
+   Parity Generator symbol as displayed in the PyAMS application.
+
+Description
+-----------
+
+.. code-block:: text
+
+    Parity bit of a bus: Y = XOR of all bits (even parity: the total number of ones
+    including Y is even).  Parameter Odd = 1 gives the odd-parity bit (Y inverted).
+
+    Terminals: ParityGenerator(ins, y, width=None)
+
+Source Code
+-----------
+
+.. code-block:: python
+
+    from pyams.lib import model, param, dsignal
+    from ._digital import pins
+
+
+    class ParityGenerator(model):
+        """
+        Parity bit of a bus: Y = XOR of all bits (even parity: the total number of ones
+        including Y is even).  Parameter Odd = 1 gives the odd-parity bit (Y inverted).
+
+        Terminals: ParityGenerator(ins, y, width=None)
+        """
+        def __init__(self, ins, y, width=None):
+            self.D = pins(self, 'D', ins, width, 'in')
+            self.Y = dsignal('out', y)
+            self.Odd = param(0.0, ' ', '1 = odd parity')
+
+        def digital(self):
+            p = bin(int(self.D)).count('1') & 1
+            self.Y <<= p ^ (1 if float(self.Odd) > 0.5 else 0)

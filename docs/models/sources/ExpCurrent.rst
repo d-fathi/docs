@@ -57,7 +57,7 @@ Symbol
 .. figure:: /_static/images/symbols/ExpCurrent_symbol.svg
    :alt: Exp current source symbol
    :align: center
-   :width: 160px
+   :width: 166px
 
    Exp current source symbol as displayed in the PyAMS application.
 

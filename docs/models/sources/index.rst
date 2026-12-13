@@ -3,36 +3,64 @@ Source
 
 Independent voltage and current sources.
 
-============================================= ==========================================
-Model                                         Class
-============================================= ==========================================
-DC Voltage                                    :doc:`DCVoltage <DCVoltage>`
-DC Current                                    :doc:`DCCurrent <DCCurrent>`
-Sinusoidal Voltage                            :doc:`SinVoltage <SinVoltage>`
-Sinusoidal Current                            :doc:`SinCurrent <SinCurrent>`
-AC Voltage                                    :doc:`ACVoltage <ACVoltage>`
-AC Current                                    :doc:`ACCurrent <ACCurrent>`
-Exponential Voltage                           :doc:`ExpVoltage <ExpVoltage>`
-Exponential Current                           :doc:`ExpCurrent <ExpCurrent>`
-Piece-wise Linear Voltage                     :doc:`PWLVoltage <PWLVoltage>`
-Piece-wise Linear Current                     :doc:`PWLCurrent <PWLCurrent>`
-Trapezoid (Pulse) Voltage                     :doc:`TrapezoidVoltage <TrapezoidVoltage>`
-Trapezoid (Pulse) Current                     :doc:`TrapezoidCurrent <TrapezoidCurrent>`
-============================================= ==========================================
+The elements are listed in the order of the symbols library of the PyAMS software.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Symbol
+     - Model class
+     - Page
+   * - DC Current
+     - ``DCCurrent``
+     - :doc:`DCCurrent`
+   * - DC Voltage
+     - ``DCVoltage``
+     - :doc:`DCVoltage`
+   * - Sin Current
+     - ``SinCurrent``
+     - :doc:`SinCurrent`
+   * - Sin Voltage
+     - ``SinVoltage``
+     - :doc:`SinVoltage`
+   * - Trapezoid Current
+     - ``TrapezoidCurrent``
+     - :doc:`TrapezoidCurrent`
+   * - Trapezoid Voltage
+     - ``TrapezoidVoltage``
+     - :doc:`TrapezoidVoltage`
+   * - Exp Current
+     - ``ExpCurrent``
+     - :doc:`ExpCurrent`
+   * - Exp Voltage
+     - ``ExpVoltage``
+     - :doc:`ExpVoltage`
+   * - PWL Current
+     - ``PWLCurrent``
+     - :doc:`PWLCurrent`
+   * - PWL Voltage
+     - ``PWLVoltage``
+     - :doc:`PWLVoltage`
+   * - AC Voltage
+     - ``ACVoltage``
+     - :doc:`ACVoltage`
+   * - AC Current
+     - ``ACCurrent``
+     - :doc:`ACCurrent`
 
 .. toctree::
    :hidden:
-   :maxdepth: 1
 
-   DCVoltage
    DCCurrent
-   SinVoltage
+   DCVoltage
    SinCurrent
+   SinVoltage
+   TrapezoidCurrent
+   TrapezoidVoltage
+   ExpCurrent
+   ExpVoltage
+   PWLCurrent
+   PWLVoltage
    ACVoltage
    ACCurrent
-   ExpVoltage
-   ExpCurrent
-   PWLVoltage
-   PWLCurrent
-   TrapezoidVoltage
-   TrapezoidCurrent

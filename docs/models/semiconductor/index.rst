@@ -1,44 +1,80 @@
 Semiconductor
 =============
 
-Diodes, thyristors and transistors.
+Diodes, LEDs, bipolar transistors, MOSFETs, JFETs and the UJT.
 
-============================================= ==========================================
-Model                                         Class
-============================================= ==========================================
-Diode                                         :doc:`Diode <Diode>`
-Zener Diode                                   :doc:`ZenerDiode <ZenerDiode>`
-Tunnel Diode                                  :doc:`TunnelDiode <TunnelDiode>`
-Diac                                          :doc:`Diac <Diac>`
-Thyristor (SCR)                               :doc:`Thyristor <Thyristor>`
-Unijunction Transistor (UJT)                  :doc:`UJT <UJT>`
-BJT (generic model)                           :doc:`BJT <BJT>`
-BJT (type n)                                  :doc:`NPN <NPN>`
-BJT (type p)                                  :doc:`PNP <PNP>`
-MOSFET (type n)                               :doc:`NMOSFET <NMOS>`
-MOSFET (type p)                               :doc:`PMOSFET <PMOS>`
-MOSFET (type n-4 terminals)                   :doc:`NMOS4 <NMOS4>`
-MOSFET (type p-4 terminals)                   :doc:`PMOS4 <PMOS4>`
-JFET  (type n)                                :doc:`NJFET <NJFET>`
-JFET  (type p)                                :doc:`PJFET <PJFET>`
-IGBT                                          :doc:`IGBT <IGBT>`
-Light emitting diode (LED)                    :doc:`LED <LED>`
-Diode bridge (hierarchical model)             :doc:`DiodeBridge <DiodeBridge>`
-============================================= ==========================================
+The elements are listed in the order of the symbols library of the PyAMS software.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Symbol
+     - Model class
+     - Page
+   * - Diode
+     - ``Diode``
+     - :doc:`Diode`
+   * - Diode Bridge
+     - ``DiodeBridge``
+     - :doc:`DiodeBridge`
+   * - Zener Diode
+     - ``ZenerDiode``
+     - :doc:`ZenerDiode`
+   * - Tunnel Diode
+     - ``TunnelDiode``
+     - :doc:`TunnelDiode`
+   * - Diac
+     - ``Diac``
+     - :doc:`Diac`
+   * - NPN
+     - ``BJT``
+     - :doc:`NPN`
+   * - PNP
+     - ``BJT``
+     - :doc:`PNP`
+   * - NMOS
+     - ``MOSFET``
+     - :doc:`NMOS`
+   * - PMOS
+     - ``MOSFET``
+     - :doc:`PMOS`
+   * - NMOS 4 terminal
+     - ``MOSFET4``
+     - :doc:`NMOS4`
+   * - PMOS 4 terminal
+     - ``MOSFET4``
+     - :doc:`PMOS4`
+   * - NJFET
+     - ``JFET``
+     - :doc:`NJFET`
+   * - PJFET
+     - ``JFET``
+     - :doc:`PJFET`
+   * - LED Red
+     - ``LED``
+     - :doc:`LEDRed`
+   * - LED Yellow
+     - ``LED``
+     - :doc:`LEDYellow`
+   * - LED Green
+     - ``LED``
+     - :doc:`LEDGreen`
+   * - LED Blue
+     - ``LED``
+     - :doc:`LEDBlue`
+   * - UJT
+     - ``UJT``
+     - :doc:`UJT`
 
 .. toctree::
    :hidden:
-   :maxdepth: 1
 
    Diode
-   LED
    DiodeBridge
    ZenerDiode
    TunnelDiode
    Diac
-   Thyristor
-   UJT
-   BJT
    NPN
    PNP
    NMOS
@@ -47,4 +83,8 @@ Diode bridge (hierarchical model)             :doc:`DiodeBridge <DiodeBridge>`
    PMOS4
    NJFET
    PJFET
-   IGBT
+   LEDRed
+   LEDYellow
+   LEDGreen
+   LEDBlue
+   UJT

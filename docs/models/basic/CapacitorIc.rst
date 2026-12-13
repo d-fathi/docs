@@ -39,7 +39,7 @@ Symbol
 .. figure:: /_static/images/symbols/CapacitorIc_symbol.svg
    :alt: Capacitor with initial voltage symbol
    :align: center
-   :width: 200px
+   :width: 160px
 
    Capacitor with initial voltage symbol as displayed in the PyAMS application.
 
