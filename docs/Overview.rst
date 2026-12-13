@@ -38,7 +38,7 @@ There are two ways to use PyAMS:
      - already included (only ``numpy`` and ``matplotlib`` are needed)
 
 Both use the same ``pyams`` library and the same models, so a model written for one works in the other.
-See :doc:`installation` for the details.
+See :doc:`installation` for the details, and :doc:`software/index` for the guide of the PyAMS software.
 
 Key features
 ------------
@@ -52,6 +52,7 @@ Key features
 
 - **Interactive visualization** of the results with a Plotly-based waveform viewer, or with
   ``matplotlib`` when working directly in Python.
+- **Digital and mixed-signal:** gates, flip-flops, counters, ADC and DAC, with bus support and a logic waveform viewer.
 - **Behavioral modeling:** write your own analog elements as Python classes and use them in custom circuit designs.
 - **Easy to use:** a simple interface for engineers, researchers and students, with robust
   simulation of analog and mixed-signal systems.
@@ -60,7 +61,7 @@ Related projects
 ----------------
 
 * Documentation: https://pyams-lib.readthedocs.io/
-* Source code: https://github.com/d-fathi/pyams
+* Source code: https://github.com/d-fathi/PyAMS
 * Package on PyPI: https://pypi.org/project/pyams-lib/
 * Circuit design with a graphical (CAD) front-end: https://pyams.sf.net/
 

@@ -7,7 +7,8 @@
 import os
 import sys
 
-# the documentation lives in <project>/docs, the package in <project>/pyams
+# the package pyams-lib is installed with pip (see requirements.txt); the lines below
+# only matter when the sources of the package are next to the documentation
 sys.path.insert(0, os.path.abspath('.'))
 sys.path.insert(0, os.path.abspath('..'))
 
@@ -19,8 +20,9 @@ copyright = '(c) 2019-2026, PyAMS'
 author = 'd.fathi'
 
 # The full version, including alpha/beta/rc tags
-release = '0.3.0'
-version = '0.3.0'
+# version of the pyams-lib package documented here (see PyPI)
+release = '0.9.0'
+version = '0.9.0'
 
 
 # -- General configuration ---------------------------------------------------
@@ -38,8 +40,8 @@ extensions = ['sphinx.ext.autodoc',
 autosectionlabel_prefix_document = True
 suppress_warnings = ['autosectionlabel.*']
 
-# autodoc: the package needs numpy / matplotlib; they are mocked if absent
-autodoc_mock_imports = ['numpy', 'matplotlib', 'scipy']
+# autodoc imports the installed package pyams-lib (needs numpy; matplotlib is only used to plot)
+autodoc_mock_imports = ['matplotlib']
 autodoc_member_order = 'bysource'
 
 # math: $...$ for inline formulas (sphinx_math_dollar), \( \) and \[ \] too.
@@ -50,13 +52,6 @@ mathjax3_config = {
         'processEscapes': True,
     },
 }
-mathjax_config = {            # MathJax 2 (Sphinx < 4)
-    'tex2jax': {
-        'inlineMath': [['$', '$'], ['\\(', '\\)']],
-        'displayMath': [['$$', '$$'], ['\\[', '\\]']],
-    },
-}
-
 # Add any paths that contain templates here, relative to this directory.
 templates_path = []
 
@@ -70,6 +65,7 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 html_theme = 'sphinx_rtd_theme'
 
 html_static_path = ['_static']
+html_css_files = ['custom.css']
 html_logo = "logo.png"
 html_favicon = "logo.png"
 html_theme_options = {
@@ -79,12 +75,12 @@ html_theme_options = {
 }
 
 html_show_sourcelink = False
-highlight_language = 'python'
+highlight_language = 'none'    # plain '::' blocks hold diagrams and text; code uses code-block
 
 html_context = {
     "display_github": True,
     "github_user": "d-fathi",
-    "github_repo": "pyams_lib",
+    "github_repo": "docs",
     "github_version": "main",
     "conf_py_path": "/docs/",
     "pypi_project": "https://pypi.org/project/pyams-lib/"

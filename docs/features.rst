@@ -8,8 +8,11 @@ Modeling
 * Time derivative ``ddt(x)`` and integral ``idt(x)`` are available inside the equations.
 * No derivatives to code: the Jacobian is obtained automatically by finite differences of ``analog()``.
 * Parameters carry units and descriptions and accept engineering prefixes (``"C=100nF"``).
-* About 40 built-in models: passive elements, controlled and independent sources, diodes, thyristors,
-  BJT, MOSFET, JFET, IGBT, op-amp, comparator and 555 timer.
+* More than 90 built-in models: passive elements, controlled and independent sources, switches and relays, diodes, LED,
+  thyristors, BJT, MOSFET, JFET, IGBT, op-amp, comparator, 555 timer, Laplace blocks, and digital and mixed-signal
+  models (gates, flip-flops, counters, registers, ADC, DAC).
+* Digital pins (bit or bus) written in a Verilog-like ``digital()`` method, connected directly to analog parts.
+* Hierarchical models built from other models with ``subcircuit()``.
 
 Simulation
 ----------

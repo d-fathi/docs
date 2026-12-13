@@ -1,31 +1,41 @@
-# Welcome to the PyAMS documentation
+# PyAMS documentation
 
+Source of the documentation of **PyAMS** (Python for Analog and Mixed Signals), published at
+<https://pyams-lib.readthedocs.io>.
 
+It documents:
 
+* the **PyAMS software** (desktop application): `docs/software/`;
+* the **`pyams-lib` Python library**: modeling, simulation, options, the reference of the models and the examples;
+* the VS Code extension, which has the same editor as the software.
 
-## What is PyAMS?
+The software and the extension are developed in <https://github.com/d-fathi/PyAMS>; the library is on
+<https://pypi.org/project/pyams-lib/>. Website: <https://pyams.sf.net>.
 
+## Build the documentation locally
 
-**PyAMS** (*Python for Analog and Mixed Signals*) is a Python library for modeling and
-simulating analog and mixed-signal electronic circuits. It provides:
+```
+pip install -r docs/requirements.txt
+cd docs
+make html            # Windows: make.bat
+```
 
-- The ability to create **custom models** of electronic components.
-- **Simulation** of circuits in different modes of operation: DC, transient (TR) and AC.
-- **Visualization** of the results with ``matplotlib`` in Python, or with ``Plotly`` in the CAD system.
-- Compatibility with **Python 3+ and PyPy**, on Linux, Windows and macOS.
-- **Circuit design** (schematic capture, symbol design and simulation) in a CAD environment, using either:
+The result is in `docs/_build/html/index.html`.
 
-  1. **VS Code**, with the *PyAMS extension*.
-  2. The **PyAMS software**: https://pyams.sf.net
-  
-  
-## Related projects
+## Layout
 
-- **Documentation:** https://pyams-lib.readthedocs.io/
-- **Source code:** https://github.com/d-fathi/pyams
-- **Package on PyPI:** https://pypi.org/project/pyams-lib/
-- **Circuit design with a graphical (CAD) front-end:** https://pyams.sf.net/
+| Folder / file | Content |
+| --- | --- |
+| `docs/index.rst` | home page |
+| `docs/software/` | the PyAMS software: window, schematic, symbols, analyses, live simulation, Python Manager, demos |
+| `docs/modeling.rst`, `simulation.rst`, `options.rst` | writing models, running analyses, solver options |
+| `docs/models/` | one page per model (parameters and equations) |
+| `docs/examples/` | complete Python scripts, with their figure in `docs/_static/examples/` |
+| `docs/api.rst` | API reference (read from the installed `pyams-lib` by `autodoc`) |
+| `.readthedocs.yaml` | Read the Docs build configuration |
+
+File names of the `.rst` pages are in lowercase: Read the Docs runs on Linux, where `News.rst` and `news.rst` are different files.
 
 ## License
 
-PyAMS is free software distributed under the **MIT** license.
+MIT, see `LICENSE`.

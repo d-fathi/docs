@@ -12,6 +12,7 @@ Tunnel Diode                                  :doc:`TunnelDiode <TunnelDiode>`
 Diac                                          :doc:`Diac <Diac>`
 Thyristor (SCR)                               :doc:`Thyristor <Thyristor>`
 Unijunction Transistor (UJT)                  :doc:`UJT <UJT>`
+BJT (generic model)                           :doc:`BJT <BJT>`
 BJT (type n)                                  :doc:`NPN <NPN>`
 BJT (type p)                                  :doc:`PNP <PNP>`
 MOSFET (type n)                               :doc:`NMOSFET <NMOS>`
@@ -21,6 +22,8 @@ MOSFET (type p-4 terminals)                   :doc:`PMOS4 <PMOS4>`
 JFET  (type n)                                :doc:`NJFET <NJFET>`
 JFET  (type p)                                :doc:`PJFET <PJFET>`
 IGBT                                          :doc:`IGBT <IGBT>`
+Light emitting diode (LED)                    :doc:`LED <LED>`
+Diode bridge (hierarchical model)             :doc:`DiodeBridge <DiodeBridge>`
 ============================================= ==========================================
 
 .. toctree::
@@ -28,11 +31,14 @@ IGBT                                          :doc:`IGBT <IGBT>`
    :maxdepth: 1
 
    Diode
+   LED
+   DiodeBridge
    ZenerDiode
    TunnelDiode
    Diac
    Thyristor
    UJT
+   BJT
    NPN
    PNP
    NMOS

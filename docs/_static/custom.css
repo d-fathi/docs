@@ -1,0 +1,9 @@
+/* sphinx_rtd_theme keeps table cells on one line, which cuts long cells (parameters, tables of keys...).
+   Let the text wrap. */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+.wy-table-responsive {
+    overflow: visible;
+}

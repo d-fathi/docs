@@ -1,6 +1,22 @@
 News
 ====
 
+PyAMS software 0.9.0
+--------------------
+
+* **Python Manager** (**Tools > Python Manager...**): install a private Python and its packages, with a fallback for pip when an antivirus or a proxy breaks the connection.
+* **New layout:** one icon row above the tabs and the side panels docked on the left. See :doc:`software/interface`.
+* The description panel opens automatically when a circuit or a symbol is displayed.
+
+See :doc:`software/index` for the guide of the software and :doc:`software/versions` for its history.
+
+PyAMS 0.8 and 0.7: software and library
+---------------------------------------
+
+* **Digital models and logic waveforms:** gates, latches, flip-flops, counters, registers, converters, buses and a logic waveform viewer. See :doc:`models/digital/index`.
+* **Hierarchical models** with ``subcircuit()`` and the ``live()`` method for the live simulation. See :doc:`modeling`.
+* **Probes** with live values and an operating point. **Open Python Model** from the schematic.
+
 PyAMS 0.3.0
 -----------
 

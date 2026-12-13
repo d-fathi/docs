@@ -43,7 +43,7 @@ Install the CAD system
 The CAD system lets you design circuits (schematic capture), design symbols and run simulations.
 Choose one of the following:
 
-1. **PyAMS application:** download it from https://pyams.sf.net.
+1. **PyAMS application:** download it from https://pyams.sf.net (see :doc:`software/getting_started`).
 2. **PyAMS extension for VS Code:** install it from the VS Code Extensions view.
 
 .. note::
@@ -55,3 +55,6 @@ Choose one of the following:
    .. code-block:: sh
 
        pip install numpy matplotlib
+
+   The application can also install a private Python with these packages for you: see
+   :doc:`software/python_manager`.

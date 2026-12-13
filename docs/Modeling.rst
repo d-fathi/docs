@@ -262,3 +262,68 @@ solved by the **Newton–Raphson** method. The Jacobian is obtained by forward f
 ``analog()``, so a model only needs to state its equations — no derivative has to be coded.
 If Newton's method fails to converge, the solver retries with limited node-voltage steps and
 with *gmin stepping*; in a transient run a failing time step is bisected.
+Digital models
+--------------
+
+A model can have digital pins. A digital pin is a ``dsignal``: one bit, or a bus of ``width`` bits (bit 0 is the
+least significant bit). The logic is written in a ``digital()`` method, in the style of Verilog, in an ordinary
+``class name(model)``:
+
+.. code-block:: python
+
+    from pyams.lib import model, dsignal
+
+    class Counter4(model):
+        def __init__(self, clk, q):
+            self.clk = dsignal('in',  clk)
+            self.q   = dsignal('out', q, width=4)      # nodes q[0] .. q[3]
+
+        def digital(self):
+            if self.clk.rising:                        # also .falling and .changed
+                self.q <<= self.q + 1                  # non-blocking assignment, after Tpd; wraps at 16
+
+* Inside ``digital()`` a signal behaves like a Verilog integer: expressions use ``+ - * % & | ^ ~ << >>``, bits
+  ``ds[i]`` and slices ``ds[lo:hi]``; results are truncated to the width of the target.
+* ``ds.set(value, delay=0)`` is a zero-delay assignment. An assignment with a delay is *inertial*: a newer assignment
+  replaces a pending one.
+* ``self.after(delay, fn)`` and ``self.at(t, fn)`` schedule a function, which is how clocks are written.
+* The first ``dsignal`` of a model gives it the parameters ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout``
+  and ``Tpd`` (the logic family). Input bits are read with the thresholds ``Vil`` and ``Vih``; output bits are driven
+  through a Thevenin stage towards ``Vol`` or ``Voh``. So digital models connect directly to analog ones.
+* ``setOutPuts("Element.q")`` records the integer value of a ``dsignal``.
+* Limits: binary only (no X or Z value, no ``inout`` direction).
+
+The digital models of the library are in :doc:`models/digital/index`.
+
+Hierarchical models
+-------------------
+
+A model can be built from other models. Describe the internal circuit in ``subcircuit()`` with ``self.add(...)``; the
+sub-models share the parameters of the parent. The library ``DiodeBridge`` is written this way:
+
+.. code-block:: python
+
+    from pyams.lib import model, param
+    from pyams.models import Diode
+
+    class DiodeBridge(model):
+        def __init__(self, ac1, ac2, plus, minus):
+            self.ac1, self.ac2, self.plus, self.minus = ac1, ac2, plus, minus
+            self.Iss = param(1.0e-15, 'A', 'Saturation current')
+
+        def subcircuit(self):
+            self.add("D1", Diode(self.ac1, self.plus), Iss=self.Iss)
+            self.add("D2", Diode(self.ac2, self.plus), Iss=self.Iss)
+            self.add("D3", Diode(self.minus, self.ac1), Iss=self.Iss)
+            self.add("D4", Diode(self.minus, self.ac2), Iss=self.Iss)
+
+The signals of the sub-models are recorded with their full name, for example ``setOutPuts("B1.D1.I")``. A model that has
+a ``subcircuit()`` and no ``analog()`` is purely structural. ``self.node(name)`` gives the name of an internal node of
+this instance.
+
+The ``live()`` method
+---------------------
+
+A model can define ``live(self)``. It is called after every accepted step of the **live simulation** of the PyAMS
+software, and writes output parameters for the widgets of the symbol (LED, gauge...). It does not change the result of
+any other analysis. See the PyAMS software page :doc:`software/live`.

@@ -5,7 +5,7 @@ The core classes live in ``pyams.lib``:
 
 .. code-block:: python
 
-    from pyams.lib import circuit, model, signal, param, voltage, current, time, ddt, idt
+    from pyams.lib import circuit, model, signal, dsignal, param, voltage, current, time, ddt, idt
 
 circuit
 -------
@@ -23,6 +23,11 @@ signal
 ------
 
 .. autoclass:: pyams.lib.signal
+
+dsignal
+-------
+
+.. autoclass:: pyams.lib.dsignal
 
 param
 -----
