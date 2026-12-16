@@ -66,41 +66,24 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a sample-and-hold analog-to-digital converter with a clock, whose output bits are analog voltages.
 
-    N-bit analog-to-digital converter that samples its input on the rising
-    edge of a clock (a sample-and-hold ADC).
+The input is sampled at the instant the clock crosses the threshold ``Vth`` upwards. The instant is found by linear interpolation between accepted time points, so it does not depend on the size of the time step. The code is then held until the next edge, and the bits are driven to ``Voh`` or ``Vol`` through ``Ro`` with the time constant ``Tau``.
 
-    Terminals (ain, clk, D):
-        ain  analog input (against ground); draws no current.
-        clk  clock input (against ground); draws no current.
-        D    list of the N digital output nodes, D[0] = LSB ... D[N-1] = MSB,
-             e.g. ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"].
-             In the schematic this is a bus pin named D[0:7].
+**Attributes**
 
-    At every rising edge of the clock (clk crosses the threshold Vth upwards)
-    the input is sampled:
+* ``Vi`` (signal): Analog input voltage.
+* ``Vc`` (signal): Clock voltage.
+* ``Vo0``, ``Vo1``, ... (signal): Voltage of each output bit; ``Vo0`` is the least significant bit. ``Io0``, ``Io1``, ... are the currents of the bits.
+* ``Vref`` (param): Full-scale reference, default 5 V.
+* ``Vth`` (param): Clock threshold, default 2.5 V.
+* ``Voh`` and ``Vol`` (param): High and low levels of the output bits, default 5 V and 0 V.
+* ``Ro`` (param): Output resistance of each bit, default 100 Ω.
+* ``Tau`` (param): Time constant of the bits, default 10 ns.
 
-        code = floor(Vin / Vref * 2^N),  limited to 0 ... 2^N - 1
+**Notes**
 
-    and the code is held until the next edge.  The outputs are driven to
-    Voh / Vol through the output resistance Ro, with the time constant Tau
-    (the delay of the outputs after the edge).
-
-    The state changes only when a time point is accepted.  The input is
-    taken at the moment the clock crosses Vth (linear interpolation between
-    the two accepted points around the edge), so the sampling instant does
-    not depend on the size of the time step; but the clock needs a finite
-    rise time and the step must be small enough to follow it (use the option
-    max_step of the analysis, e.g. 1/20 of the clock period).
-
-    Attributes:
-        Vi (signal): analog input voltage.   Vc (signal): clock voltage.
-        Vref (param): full-scale voltage (default 5 V).
-        Vth (param): clock threshold (default 2.5 V).
-        Voh, Vol (param): output levels of a 1 and a 0 (default 5 V, 0 V).
-        Ro (param): output resistance (default 100 ohm).
-        Tau (param): output time constant (default 10 ns).
+The clock needs a finite rise time, and the time step must be small: use the analysis option ``max_step``, for example 1/20 of the clock period. This model is part of the PyAMS software 0.9.0; it is not in the PyPI library yet.
 
 Source Code
 -----------

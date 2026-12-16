@@ -71,24 +71,29 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements an N-bit analog-to-digital converter with a clock. The analog input is sampled on the rising edge of the clock and the result is put on a digital bus.
 
-    N-bit analog-to-digital converter, sampling on the rising edge of Clk:
+The number of bits is the width of the output bus. The code is the input voltage in units of the least significant bit, limited to the range of the converter:
 
-        code = floor(Vin / Vref * 2**N), limited to 0 .. 2**N - 1
+.. math::
 
-    The result appears on the output bus D (LSB first) after the conversion
-    time Tpd.  The analog input draws no current.
+   code = \left\lfloor \frac{V_{in}}{V_{ref}}\, 2^N \right\rfloor, \qquad 0 \le code \le 2^N - 1
 
-        A = ADC("ain", "clk", ["d0", "d1", "d2", "d3"])      # 4 bits
-        A = ADC("ain", "clk", "d", width=8)                  # nodes d[0] .. d[7]
+**Attributes**
 
-    Terminals: ADC(ain, clk, outs, width=None)
-    Parameters:
-        Vref  full-scale reference (V)         5
-        Tpd   conversion time (s)              10 ns
-    and the logic family of dsignal (Voh, Vol, Rout, Cout, Vil, Vih).
-    The code can be recorded with setOutPuts("A1.D").
+* ``Ain`` (signal): Analog input voltage. It draws no current.
+* ``Clk`` (dsignal): Clock. The conversion is done on its rising edge.
+* ``D`` (dsignal bus): Output code, least significant bit first (``D[0]`` is the LSB). With ``width=8`` the nodes are ``d[0]`` to ``d[7]``.
+* ``Vref`` (param): Full-scale reference voltage, default 5 V.
+* ``Tpd`` (param): Delay between the clock edge and the new code, default 10 ns.
+
+**Methods**
+
+* ``digital()``: On each rising edge of ``Clk`` it reads the input, computes the code and puts it on ``D`` after ``Tpd``.
+
+**Notes**
+
+Use ``setOutPuts("A1.D")`` to record the code as a number in the results. The levels and the delay of the output bits are those of the logic family (see :doc:`/modeling`).
 
 Source Code
 -----------

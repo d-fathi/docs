@@ -58,35 +58,32 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements an ideal digital-to-analog converter without a clock: the inputs are voltages, and the output follows them at once.
 
-    N-bit digital-to-analog converter.
+An input is read as a logic 1 when its voltage is above ``Vth``, with a smooth (tanh) transition of width ``Vw`` for the solver. The output is:
 
-    Terminals (D, out):
-        D    list of the N digital input nodes, D[0] = LSB ... D[N-1] = MSB,
-             e.g. ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"] (8 bits).
-             In the schematic this is a bus pin named D[0:7] wired to a bus
-             named D[0:7]; the editor writes the list of its nodes.
-        out  analog output (against ground).
+.. math::
 
-    A node is a logic 1 when its voltage is above the threshold Vth (a smooth
-    transition of width Vw is used, so the Newton iteration never meets a
-    discontinuity).  The inputs draw no current.  With the code
+   V_{out} = V_{ref}\,\frac{code}{2^N}
 
-        code = b0 + 2 b1 + 4 b2 + ... + 2^(N-1) b(N-1)
+The full scale is :math:`V_{ref}\,(1-2^{-N})`. The output is driven through the resistance ``Ro``:
 
-    the output is  Vout = Vref * code / 2^N  (so the full scale is
-    Vref * (1 - 2^-N)), delivered through the output resistance Ro:
+.. math::
 
-        Io = (Vo - Vout) / Ro
+   I_o = \frac{V_o - V_{out}}{R_o}
 
-    Attributes:
-        Vo (signal): output voltage against ground.
-        Io (signal): output current from the output node to ground.
-        Vref (param): reference (full-scale) voltage (default 5 V).
-        Vth (param): logic threshold of the inputs (default 2.5 V).
-        Vw (param): width of the logic transition (default 0.05 V).
-        Ro (param): output resistance (default 1 ohm).
+**Attributes**
+
+* ``Vb0``, ``Vb1``, ... (signal): Voltage of each input bit; ``Vb0`` is the least significant bit. The inputs draw no current.
+* ``Vo`` (signal): Analog output voltage. ``Io`` is the output current.
+* ``Vref`` (param): Reference voltage, default 5 V.
+* ``Vth`` (param): Logic threshold of the inputs, default 2.5 V.
+* ``Vw`` (param): Width of the threshold transition, default 0.05 V.
+* ``Ro`` (param): Output resistance, default 1 Ω.
+
+**Notes**
+
+Use it with analog sources or with analog bit outputs (as :doc:`ADCAnalog`). For a digital bus input use :doc:`DAC`. This model is part of the PyAMS software 0.9.0; it is not in the PyPI library yet.
 
 Source Code
 -----------

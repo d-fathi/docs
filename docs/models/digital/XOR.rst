@@ -67,9 +67,47 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a 2-input XOR (exclusive OR) gate.
 
-    2-input XOR.  XOR(a, b, y).
+The output is 1 when the two inputs are different.
+
+Truth table:
+
+.. list-table::
+   :header-rows: 1
+
+   * - A
+     - B
+     - Y
+   * - 0
+     - 0
+     - 0
+   * - 0
+     - 1
+     - 1
+   * - 1
+     - 0
+     - 1
+   * - 1
+     - 1
+     - 0
+
+.. math::
+
+   Y = A \oplus B
+
+**Attributes**
+
+* ``A`` and ``B`` (dsignal): The two inputs.
+* ``Y`` (dsignal): The output.
+* ``Tpd`` (param): Propagation delay, default 10 ns. A pulse shorter than ``Tpd`` at the input does not appear at the output.
+* ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital()``: Computes the logic function of the inputs and assigns it to ``Y`` after ``Tpd``.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

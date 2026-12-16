@@ -62,39 +62,30 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a digital-to-analog converter with an input register: the inputs are read at the clock edge, and the code is held until the next edge.
 
-    N-bit digital-to-analog converter with an input register: the digital
-    input is captured on the rising edge of a clock and the output is held
-    until the next edge.
+The clock edge is the instant the clock crosses ``Vth`` upwards, found by interpolation between accepted time points. The inputs are read at that instant, before the circuit that drives them reacts to the same edge. The output is:
 
-    Terminals (D, clk, out):
-        D    list of the N digital input nodes, D[0] = LSB ... D[N-1] = MSB,
-             e.g. ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"].
-             In the schematic this is a bus pin named D[0:7].
-        clk  clock input (against ground).
-        out  analog output (against ground).
-    The inputs and the clock draw no current.
+.. math::
 
-    At the rising edge of the clock (clk crosses Vth upwards) every input
-    node is read (a logic 1 above the level Vlogic) and the code is stored:
+   V_{out} = V_{ref}\,\frac{code}{2^N}
 
-        code = b0 + 2 b1 + ... + 2^(N-1) b(N-1)
-        Vout = Vref * code / 2^N     through Ro, with the time constant Tau
+and reaches this value through ``Ro`` with the time constant ``Tau``.
 
-    The inputs are read at the instant of the edge (linear interpolation
-    between the two accepted points around it), i.e. before the outputs of
-    the circuit driving the bus have reacted to this same edge.  As for the
-    ADC_clocked model, the clock needs a finite rise time and the time step
-    must be small enough to follow it (option max_step of the analysis).
+**Attributes**
 
-    Attributes:
-        Vo (signal): output voltage.  Io (signal): output current.
-        Vref (param): reference (full-scale) voltage (default 5 V).
-        Vth (param): clock threshold (default 2.5 V).
-        Vlogic (param): logic threshold of the inputs (default 2.5 V).
-        Ro (param): output resistance (default 1 ohm).
-        Tau (param): output time constant (default 10 ns).
+* ``Vb0``, ``Vb1``, ... (signal): Voltage of each input bit; ``Vb0`` is the least significant bit.
+* ``Vc`` (signal): Clock voltage.
+* ``Vo`` (signal): Analog output voltage. ``Io`` is the output current.
+* ``Vref`` (param): Reference voltage, default 5 V.
+* ``Vth`` (param): Clock threshold, default 2.5 V.
+* ``Vlogic`` (param): Logic threshold of the input bits, default 2.5 V.
+* ``Ro`` (param): Output resistance, default 1 Ω.
+* ``Tau`` (param): Time constant of the output, default 10 ns.
+
+**Notes**
+
+As for :doc:`ADCClocked`, the clock needs a finite rise time and a small ``max_step``. This model is part of the PyAMS software 0.9.0; it is not in the PyPI library yet.
 
 Source Code
 -----------

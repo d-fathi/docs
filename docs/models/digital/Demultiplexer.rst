@@ -67,14 +67,24 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a demultiplexer 1 to :math:`2^k`. The input bit goes to the output chosen by the select bus, and all the other outputs are 0:
 
-    Demultiplexer 1 : 2**k.  The input bit goes to the output chosen by the select
-    bus, all other outputs are 0:   Y = Din << S
+.. math::
 
-    Terminals: Demultiplexer(din, sel, outs, width=None)
-        din   input node;  sel  select nodes (list of k) or a name
-        outs  output nodes (list of 2**k) or a name + width (= number of outputs)
+   Y = D_{in} \ll S
+
+**Attributes**
+
+* ``Din`` (dsignal): The input.
+* ``S`` (dsignal bus): The select inputs, k bits, least significant bit first.
+* ``Y`` (dsignal bus): The outputs. Their number is :math:`2^k`.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital()``: Assigns ``Din << S`` to ``Y`` after ``Tpd``.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

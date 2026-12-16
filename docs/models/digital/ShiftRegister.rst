@@ -71,21 +71,31 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a serial-in, parallel-out shift register. On each rising edge of the clock every bit moves one place and the serial input enters at the bottom:
 
-    Serial-in shift register.  On the rising edge of Clk (after Tpd) every bit
-    moves one place and Din enters at the first one:
+.. math::
 
-        q0 <- Din,  q1 <- q0,  q2 <- q1, ...        Q+ = (Q << 1) | Din
+   Q^{+} = (Q \ll 1) \,|\, D_{in}
 
-        S = ShiftRegister("din", "clk", ["q0", "q1", "q2", "q3"], rst="rst")
+That is ``q0`` takes ``Din``, ``q1`` takes the old ``q0``, ``q2`` the old ``q1``, and so on; the last bit is lost.
 
-    Terminals: ShiftRegister(din, clk, outs, rst=None, width=None)
-        outs  list of the output nodes (first one = the bit that Din enters),
-              or a name + width
-        rst   asynchronous clear, active high (optional)
-    Parameter Ic: initial content (integer, bit i = outs[i]).
-    The content can be recorded with setOutPuts("S1.Q").
+**Attributes**
+
+* ``Din`` (dsignal): Serial data input.
+* ``Clk`` (dsignal): Clock; the register reacts to its rising edge.
+* ``Q`` (dsignal bus): The bits, ``Q[0]`` is the newest.
+* ``Rst`` (dsignal): Optional asynchronous clear, active high.
+* ``Ic`` (param): Initial content (an integer), default 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital_reset()``: Loads the initial content ``Ic``.
+* ``digital()``: Clears the register when ``Rst`` is high, otherwise shifts on the rising edge of ``Clk`` and assigns the result to ``Q`` after ``Tpd``.
+
+It converts a serial stream into a parallel word, and with ``Q`` fed back into ``Din`` it can be used as a ring counter.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

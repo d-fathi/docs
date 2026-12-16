@@ -66,48 +66,54 @@ Symbol
 Description
 -----------
 
-The documentation of the class (``help(Comparator)``)::
+This class implements a voltage comparator: its output goes to the high level ``Voh`` when the differential input is positive and to the low level ``Vol`` when it is negative, with an optional built-in hysteresis.
 
-    Voltage comparator: the output goes to the high level Voh when the
-    differential input Vd = V(p) - V(n) + Vos is positive and to the low level
-    Vol when it is negative, with an optional built-in hysteresis Vhys.
+Compared with the :doc:`OpAmp <OpAmp>` model, the two output levels are free (for example 0 and 5 V for a logic output) and the hysteresis is built in. With ``Vhys`` > 0 the output switches high when the input rises above +``Vhys``/2 and low when it falls below −``Vhys``/2. Between the two thresholds it keeps its last state, so a noisy or slowly varying input does not make the output chatter. The inputs ``p`` and ``n`` draw no current.
 
-    Terminals (p, n, out): non-inverting input (+), inverting input (-) and
-    output.  The inputs draw no current.
+**Attributes**
 
-    Compared with the OpAmp model:
-      * the two output levels are free (Vol ... Voh, e.g. 0 ... 5 V logic);
-      * the hysteresis is built in: with Vhys > 0 the output switches high
-        when Vd rises above +Vhys/2 and low when Vd falls below -Vhys/2
-        (between the two thresholds it keeps its last state), so a noisy or
-        slowly varying input does not make it chatter.
+* ``Vd`` (signal): Differential input between ``p`` and ``n``.
+* ``Vo`` (signal): Output voltage, measured against ground.
+* ``Io`` (signal): Output current from the output node to ground.
+* ``Voh`` (param): High output level, default 5 V.
+* ``Vol`` (param): Low output level, default 0 V.
+* ``Vhys`` (param): Total width of the hysteresis, default 0 V (no hysteresis).
+* ``Vos`` (param): Input offset voltage, default 0 V.
+* ``A`` (param): Gain of the transition region, default 1e5. The output goes through its swing within :math:`V_h/A` of the threshold.
+* ``Ro`` (param): Output resistance, default 50 Ω.
+* ``Tau`` (param): Output time constant, that is the delay of the comparator, default 10 ns.
 
-    Equations (Vmid = (Voh + Vol)/2, Vh = (Voh - Vol)/2, Vd' = Vd + Vos):
+**Methods**
 
-        threshold  = +Vhys/2 while the state is low, -Vhys/2 while it is high
-        Vtarget    = Vmid + Vh * tanh(A * (Vd' - threshold) / Vh)
-        Iout       = (Vo - Vtarget)/Ro + (Tau/Ro) * dVo/dt
+* ``analog()``: With :math:`V_{mid} = (V_{oh}+V_{ol})/2` and :math:`V_h = (V_{oh}-V_{ol})/2`, the offset is added to the input first:
 
-    The state (low/high) changes only when a time point is accepted (see
-    ``accepting()``), never inside a Newton iteration; in a DC sweep it
-    changes after each point, so running a sweep up and then down draws the
-    hysteresis loop.  The delay of the comparator is set by Tau (the output
-    reaches half of its swing about 0.7 Tau after the input crosses the
-    threshold); a nonzero Tau is also what lets the solver follow the
-    switching.
+  .. math::
 
-    Attributes:
-        Vd (signal): differential input between p and n.
-        Vo (signal): output voltage, measured against ground.
-        Io (signal): output current from the output node to ground.
-        Voh (param): high output level (default 5 V).
-        Vol (param): low output level (default 0 V).
-        Vhys (param): total hysteresis width (default 0 V = no hysteresis).
-        Vos (param): input offset voltage (default 0 V).
-        A (param): gain of the transition region (default 1e5): the output
-                   goes through its swing within Vh/A of the threshold.
-        Ro (param): output resistance (default 50 ohm).
-        Tau (param): output time constant, i.e. the delay (default 10 ns).
+     V_d' = V_d + V_{os}
+
+  The threshold depends on the present state of the output:
+
+  .. math::
+
+     V_{th} = \begin{cases} +V_{hys}/2 & \text{output low} \\ -V_{hys}/2 & \text{output high} \end{cases}
+
+  The target level is a smooth step between ``Vol`` and ``Voh``:
+
+  .. math::
+
+     V_{target} = V_{mid} + V_h \tanh\!\left(\frac{A\,(V_d' - V_{th})}{V_h}\right)
+
+  and the output stage is a resistance with a time constant:
+
+  .. math::
+
+     I_o = \frac{V_o - V_{target}}{R_o} + \frac{\tau}{R_o}\,\frac{dV_o}{dt}
+
+**Notes**
+
+The state (low or high) changes only when a time point is accepted, never inside a Newton iteration. In a DC sweep it changes after each point, so a sweep up and then down draws the hysteresis loop.
+
+The delay of the comparator is set by ``Tau``: the output reaches half of its swing about 0.7 Tau after the input crosses the threshold. A non-zero ``Tau`` is also what lets the solver follow the switching.
 
 Used in the examples
 --------------------

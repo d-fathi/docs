@@ -75,21 +75,31 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a linear feedback shift register (LFSR) of the Fibonacci type. It produces a pseudo-random sequence of bits, often used as a test pattern generator.
 
-    Linear-feedback shift register (Fibonacci type), a pseudo-random sequence generator.  On the
-    rising edge of Clk the register shifts left and the new bit 0 is the XOR of the tapped bits:
+On each rising edge of the clock the register shifts by one place, and the new bit is the parity (XOR) of the bits selected by the tap mask:
 
-        Q+ = ((Q << 1) | parity(Q & Taps)) & (2**N - 1)
+.. math::
 
-    With the default taps the sequence has the maximum period 2**N - 1 (N = 2 ... 16); the all-zero
-    state is never reached, so the seed Ic must not be 0.
+   Q^{+} = \big( (Q \ll 1) \,|\, \mathrm{parity}(Q \,\&\, Taps) \big) \,\&\, (2^N - 1)
 
-    Terminals: LFSR(clk, outs, rst=None, width=None)
-        outs  output nodes (list, LSB first) or a name + width;  rst  asynchronous load of the seed (optional)
-    Parameters:
-        Ic    seed (integer, not 0)                              1
-        Taps  feedback tap mask (bit i = Q[i]); 0 = default maximum-length taps   0
+With ``Taps`` = 0 the model uses default taps that give the maximum period :math:`2^N - 1` for N from 2 to 16. The all-zero state is never reached, so the seed must not be 0.
+
+**Attributes**
+
+* ``Clk`` (dsignal): Clock; the register reacts to its rising edge.
+* ``Q`` (dsignal bus): The register, ``Q[0]`` is the newest bit.
+* ``Rst`` (dsignal): Optional asynchronous reset: it loads the seed again.
+* ``Ic`` (param): Seed, default 1. It must not be 0.
+* ``Taps`` (param): Tap mask, default 0 (maximum-length default taps). A model with a width that has no default taps gives an error if ``Taps`` is 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital_reset()``: Loads the seed.
+* ``digital()``: On the rising edge of ``Clk`` it shifts and assigns the result to ``Q`` after ``Tpd``; on ``Rst`` it loads the seed.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

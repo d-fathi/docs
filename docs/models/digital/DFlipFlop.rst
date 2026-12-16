@@ -71,13 +71,55 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a positive-edge-triggered D flip-flop. Q takes the value of D at each rising edge of the clock, and keeps it until the next edge.
 
-    Positive-edge D flip-flop: Q takes D on the rising edge of Clk (after Tpd).
-    Optional asynchronous reset (rst) and set (set_) pins, active high, reset first.
+.. math::
 
-    Terminals: DFF(d, clk, q, qn=None, rst=None, set_=None)
-    Parameter Ic: initial Q (0 or 1).
+   Q^{+} = D \quad \text{(on the rising edge of Clk)}
+
+The optional asynchronous inputs act at any time, without the clock. The reset has priority over the set.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Rst
+     - Set
+     - Clk
+     - Q
+   * - 1
+     - X
+     - X
+     - 0
+   * - 0
+     - 1
+     - X
+     - 1
+   * - 0
+     - 0
+     - rising edge
+     - D
+   * - 0
+     - 0
+     - other
+     - holds
+
+**Attributes**
+
+* ``D`` (dsignal): Data input.
+* ``Clk`` (dsignal): Clock; the flip-flop reacts to its rising edge.
+* ``Q`` and ``Qn`` (dsignal): The output and its complement (``Qn`` is optional).
+* ``Rst`` and ``Set`` (dsignal): Optional asynchronous reset and set, active high.
+* ``Ic`` (param): Initial value of Q, default 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital_reset()``: Sets the initial state from ``Ic``.
+* ``digital()``: On the rising edge of ``Clk`` it assigns ``D`` to ``Q`` after ``Tpd``; the asynchronous inputs are checked first.
+
+With ``Qn`` connected back to ``D`` the flip-flop divides the clock frequency by two.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

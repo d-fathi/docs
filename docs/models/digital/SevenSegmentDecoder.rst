@@ -71,14 +71,48 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a decoder for a seven-segment display. The input is a 4-bit number (0 to 15) and the outputs are the segments ``a`` to ``g``: ``a`` is the top segment, then the letters follow clockwise, and ``g`` is the middle one.
 
-    BCD / hexadecimal -> seven-segment decoder.  Input: 4 bits (0..15); outputs a, b, c, d, e, f, g
-    (a = top, then clockwise, g = middle).  Digits 0-9 and A b C d E F (hex).
+The digits 0 to 9 are shown as numbers, and 10 to 15 as the hexadecimal letters A, b, C, d, E, F.
 
-    Terminals: SevenSegmentDecoder(ins, outs, width=None)
-        ins   4 input nodes (list, LSB first) or a name;  outs  7 nodes (a ... g) or a name
-    Parameter: Low  1 = active-low segments (common anode)   (0)
+.. list-table::
+   :header-rows: 1
+
+   * - Input
+     - Segments on
+   * - 0
+     - a b c d e f
+   * - 1
+     - b c
+   * - 2
+     - a b d e g
+   * - 3
+     - a b c d g
+   * - 4
+     - b c f g
+   * - 5
+     - a c d f g
+   * - 6
+     - a c d e f g
+   * - 7
+     - a b c
+   * - 8
+     - a b c d e f g
+   * - 9
+     - a b c d f g
+
+**Attributes**
+
+* ``D`` (dsignal bus): The 4 input bits, least significant bit first.
+* ``Y`` (dsignal bus): The 7 outputs, ``a`` to ``g``.
+* ``Low`` (param): 1 for active-low segments (common-anode displays), default 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital()``: Looks up the segment pattern of the input (inverted if ``Low`` is 1) and assigns it to ``Y`` after ``Tpd``.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

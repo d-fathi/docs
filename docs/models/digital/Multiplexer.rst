@@ -67,20 +67,28 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a multiplexer with :math:`2^k` data inputs and k select inputs. The output is the data input chosen by the select bus:
 
-    Multiplexer 2**k : 1.  The output is the data input selected by the select bus:
+.. math::
 
-        Y = D[S]            (Y <<= (D >> S) & 1)
+   Y = D[S]
 
-        M = Multiplexer(["d0", "d1", "d2", "d3"], ["s0", "s1"], "y")      # 4:1
-        M = Multiplexer("d", "s", "y", width=8)                           # 8:1, nodes d[0..7], s[0..2]
+For example with four data inputs ``d0`` to ``d3`` and two select bits ``s0`` (LSB) and ``s1``, the output is ``d0`` for S = 0, ``d1`` for S = 1, ``d2`` for S = 2 and ``d3`` for S = 3.
 
-    Terminals: Multiplexer(ins, sel, y, width=None)
-        ins   data input nodes (list, LSB = input 0) or a name + width (number of inputs)
-        sel   select nodes (list of k = log2(inputs) nodes) or a name
-        y     output node
-    Delay and levels: the logic family of dsignal (Tpd, Voh, ...).
+**Attributes**
+
+* ``D`` (dsignal bus): The data inputs. Their number must be a power of two.
+* ``S`` (dsignal bus): The select inputs, k = log2 of the number of data inputs, least significant bit first.
+* ``Y`` (dsignal): The output.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital()``: Selects the bit ``D[S]`` and assigns it to ``Y`` after ``Tpd``.
+
+The model gives an error when the number of inputs is not a power of two, or when the number of select bits does not match.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

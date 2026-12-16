@@ -71,13 +71,47 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements an SR latch of the NOR type, with active-high inputs. It stores one bit.
 
-    SR latch (NOR type, active-high inputs).
-        S = 1, R = 0 -> Q = 1      S = 0, R = 1 -> Q = 0
-        S = 0, R = 0 -> holds      S = 1, R = 1 -> Q = Qn = 0 (forbidden state)
+.. list-table::
+   :header-rows: 1
 
-    Terminals: SRLatch(s, r, q, qn)       Parameter Ic: initial Q (0 or 1).
+   * - S
+     - R
+     - Q
+     - Qn
+   * - 0
+     - 0
+     - holds
+     - holds
+   * - 1
+     - 0
+     - 1
+     - 0
+   * - 0
+     - 1
+     - 0
+     - 1
+   * - 1
+     - 1
+     - 0
+     - 0 (forbidden state)
+
+When S and R are 1 together both outputs go to 0. This is the forbidden state of the NOR latch, and the latch state after it returns to 0, 0 is not defined by the inputs.
+
+**Attributes**
+
+* ``S`` and ``R`` (dsignal): Set and reset inputs, active high.
+* ``Q`` and ``Qn`` (dsignal): The output and its complement.
+* ``Ic`` (param): Initial value of Q at the start of the simulation, 0 or 1, default 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital_reset()``: Sets the initial state from ``Ic``.
+* ``digital()``: Applies the table above to ``Q`` and ``Qn`` after ``Tpd``.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

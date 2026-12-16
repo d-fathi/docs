@@ -62,33 +62,22 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements an ideal continuous flash analog-to-digital converter, with no clock. The code follows the input voltage at once, and every bit of the output is a voltage driven by the model.
 
-    N-bit analog-to-digital converter (ideal, continuous-time, flash type).
+The code is :math:`\lfloor V_{in}/V_{ref}\; 2^N \rfloor`, limited to the range 0 to :math:`2^N - 1`. Each bit is driven to ``Voh`` or ``Vol`` through ``Ro``, using a smooth tanh window of width ``Vw`` (in LSB) around each code transition, which keeps the solver convergent.
 
-    Terminals (ain, D):
-        ain  analog input (against ground); it draws no current.
-        D    list of the N digital output nodes, D[0] = LSB ... D[N-1] = MSB,
-             e.g. ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"] (8 bits).
-             In the schematic this is a bus pin named D[0:7] wired to a bus
-             named D[0:7]; the editor writes the list of its nodes.
+**Attributes**
 
-    The code follows the input at once:
+* ``Vi`` (signal): Analog input voltage.
+* ``Vo0``, ``Vo1``, ... (signal): Voltage of each output bit; ``Vo0`` is the least significant bit. ``Io0``, ``Io1``, ... are the currents of the bits. In the schematic the bits are a bus pin such as ``D[0:7]``.
+* ``Vref`` (param): Full-scale reference, default 5 V.
+* ``Voh`` and ``Vol`` (param): High and low levels of the output bits, default 5 V and 0 V.
+* ``Vw`` (param): Width of the transition between two codes, in LSB, default 0.02.
+* ``Ro`` (param): Output resistance of each bit, default 100 Ω.
 
-        code = floor(Vin / Vref * 2^N),  limited to 0 ... 2^N - 1
+**Notes**
 
-    and every output node is driven to Voh (bit = 1) or Vol (bit = 0) through
-    the output resistance Ro.  The bits change over a small window (Vw, in
-    LSB) around each code transition, which keeps the model smooth for the
-    Newton iteration.
-
-    Attributes:
-        Vi (signal): analog input voltage against ground.
-        Vref (param): full-scale voltage (default 5 V): 1 LSB = Vref / 2^N.
-        Voh (param): output level of a 1 (default 5 V).
-        Vol (param): output level of a 0 (default 0 V).
-        Vw (param): width of the code transition, in LSB (default 0.02).
-        Ro (param): output resistance of every output (default 100 ohm).
+Use this model when the bits must be analog voltages (for example to drive another analog circuit). Use :doc:`ADC` for a clocked converter whose result is a digital bus. This model is part of the PyAMS software 0.9.0; it is not in the PyPI library yet.
 
 Source Code
 -----------

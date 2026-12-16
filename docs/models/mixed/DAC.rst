@@ -41,24 +41,33 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements an N-bit digital-to-analog converter. The digital input bus is converted into a voltage proportional to its value.
 
-    N-bit digital-to-analog converter:
+The code is the value of the bus, :math:`\sum_i b_i\,2^i` (bit 0 is the least significant), and the ideal output is:
 
-        Vout = Vref * code / 2**N,      code = sum(bit_i * 2**i)
+.. math::
 
-    The input is a bus B (bit 0 = LSB); the output is an analog node.
+   V_{out} = V_{ref}\,\frac{code}{2^N}
 
-        D = DAC(["b0", "b1", "b2", "b3"], "aout")       # 4 bits, b0 = LSB
-        D = DAC("b", "aout", width=8)                   # nodes b[0] .. b[7]
+The full-scale value is therefore :math:`V_{ref}\,(1 - 2^{-N})`.
 
-    Terminals: DAC(ins, out, width=None)
-    Parameters:
-        Vref  full-scale reference (V)                       5
-        Tpd   conversion delay (s)                           10 ns
-        Rout, Cout  analog output stage                      100 ohm, 10 pF
-        Vol, Voh, Vil, Vih  logic levels of the input bits
-    The output follows the code after Tpd and settles with Rout * Cout.
+**Attributes**
+
+* ``B`` (dsignal bus): Digital input, least significant bit first. The number of bits is the width of the bus.
+* ``Vout`` (signal): Analog output voltage, measured against ground.
+* ``Iout`` (signal): Output current from the output node to ground.
+* ``Vref`` (param): Reference voltage, default 5 V.
+* ``Tpd`` (param): Delay between a change of the code and the change of the output, default 10 ns.
+* ``Rout`` and ``Cout`` (param): Output resistance (100 Ω) and capacitance (10 pF). The output follows the code with the time constant :math:`R_{out} C_{out}`.
+
+**Methods**
+
+* ``digital()``: When an input bit changes, it computes the new code and applies it after ``Tpd`` (state ``code``).
+* ``analog()``: Drives the output node through ``Rout`` and ``Cout``:
+
+  .. math::
+
+     I_{out} = \frac{V - V_{target}}{R_{out}} + C_{out}\,\frac{dV}{dt}, \qquad V_{target} = V_{ref}\,\frac{code}{2^N}
 
 Source Code
 -----------

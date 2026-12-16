@@ -82,15 +82,28 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a digital clock generator: a periodic logic signal with adjustable frequency, duty cycle and start delay.
 
-    Square-wave clock: low until Td, then high for Duty / Freq, low for the
-    rest of the period, and so on.  The edges are scheduled events, so the
-    simulator lands on them exactly whatever the time step.
+The output is low until the delay ``Td``. Then each period of length :math:`T = 1/f` starts with a high level of duration :math:`Duty \cdot T`, followed by a low level for the rest of the period:
 
-    Terminals: DigitalClock(out)
-    Parameters: Freq (Hz, 1 MHz), Duty (0..1, 0.5), Td (s, 0) and the logic
-    family of dsignal (Voh, Vol, Rout, Cout).
+.. math::
+
+   t_{high} = \frac{Duty}{Freq}, \qquad t_{low} = \frac{1 - Duty}{Freq}
+
+**Attributes**
+
+* ``Out`` (dsignal): The clock output.
+* ``Freq`` (param): Frequency in Hz, default 1 MHz.
+* ``Duty`` (param): Fraction of the period at the high level, default 0.5.
+* ``Td`` (param): Delay of the first rising edge in seconds, default 0.
+* ``Voh``, ``Vol``, ``Rout``, ``Cout``, ``Tpd`` (param): Levels and output stage of the logic family.
+
+**Methods**
+
+* ``digital_reset()``: Puts the output low at the start of the simulation.
+* ``digital()``: Schedules the next edge. The edges are events at exact times (``at``), so the simulator lands on them whatever the time step is.
+
+The clock drives the ``Clk`` pins of the flip-flops, counters and registers.
 
 Source Code
 -----------

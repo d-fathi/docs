@@ -67,13 +67,33 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a magnitude comparator of two N-bit numbers A and B. It has three outputs, and any of them can be left out:
 
-    Magnitude comparator of two buses A and B:  Gt = (A > B),  Eq = (A == B),  Lt = (A < B).
-    Any of the three outputs may be left out (None).
+.. list-table::
+   :header-rows: 1
 
-    Terminals: MagnitudeComparator(a, b, gt=None, eq=None, lt=None, width=None)
-        a, b  bus nodes (lists of the same length) or names + width
+   * - Output
+     - Is 1 when
+   * - ``Gt``
+     - A > B
+   * - ``Eq``
+     - A = B
+   * - ``Lt``
+     - A < B
+
+The buses are read as unsigned numbers, least significant bit first.
+
+**Attributes**
+
+* ``A`` and ``B`` (dsignal bus): The two numbers. They must have the same width.
+* ``Gt``, ``Eq`` and ``Lt`` (dsignal): Optional outputs.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital()``: Compares ``A`` and ``B`` and sets the three outputs.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

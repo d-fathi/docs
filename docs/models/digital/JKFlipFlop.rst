@@ -71,13 +71,48 @@ Symbol
 Description
 -----------
 
-.. code-block:: text
+This class implements a positive-edge-triggered JK flip-flop. On each rising edge of the clock the inputs J and K decide the next state:
 
-    Positive-edge JK flip-flop: on the rising edge of Clk
-        J K = 00 hold, 01 reset, 10 set, 11 toggle,   i.e.  Q+ = J Q' + K' Q
-    Optional asynchronous reset / set pins as in DFF.
+.. list-table::
+   :header-rows: 1
 
-    Terminals: JKFF(j, k, clk, q, qn=None, rst=None, set_=None)
+   * - J
+     - K
+     - Q after the edge
+   * - 0
+     - 0
+     - Q (holds)
+   * - 0
+     - 1
+     - 0 (reset)
+   * - 1
+     - 0
+     - 1 (set)
+   * - 1
+     - 1
+     - not Q (toggles)
+
+.. math::
+
+   Q^{+} = J\,\overline{Q} + \overline{K}\,Q
+
+Optional asynchronous reset and set inputs (active high, reset first) act at any time.
+
+**Attributes**
+
+* ``J`` and ``K`` (dsignal): Control inputs.
+* ``Clk`` (dsignal): Clock; the flip-flop reacts to its rising edge.
+* ``Q`` and ``Qn`` (dsignal): The output and its complement (``Qn`` is optional).
+* ``Rst`` and ``Set`` (dsignal): Optional asynchronous reset and set, active high.
+* ``Ic`` (param): Initial value of Q, default 0.
+* ``Tpd``, ``Voh``, ``Vol``, ``Vil``, ``Vih``, ``Rout``, ``Cout`` (param): The logic family.
+
+**Methods**
+
+* ``digital_reset()``: Sets the initial state from ``Ic``.
+* ``digital()``: On the rising edge of ``Clk`` it applies the table above after ``Tpd``.
+
+Like every digital model of PyAMS it is event driven: ``digital()`` runs when an input changes, and the result is applied after the propagation delay ``Tpd`` with a non-blocking assignment (``<<=``). The output is driven through the output resistance ``Rout`` with the output capacitance ``Cout``, so an edge is not instantaneous. The levels (``Voh``, ``Vol``) and the input thresholds (``Vil``, ``Vih``, fractions of the swing ``Voh - Vol``) are the logic family shared by all digital models (see :doc:`/modeling`).
 
 Source Code
 -----------

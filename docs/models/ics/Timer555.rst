@@ -70,47 +70,97 @@ Symbol
 Description
 -----------
 
-The documentation of the class (``help(Timer555)``)::
+This class implements the classic 555 timer, with its internal structure modelled: a three-resistor divider, two comparators, an SR flip-flop, a discharge transistor and an output stage.
 
-    555 timer.  Terminals (the same order as the data sheet functions):
+.. list-table::
+   :header-rows: 1
 
-        Timer555(trig, thres, ctrl, reset, disch, out, vcc, gnd)
+   * - Pin
+     - Function
+   * - ``trig``
+     - Trigger input. When it falls below the lower reference (1/3 of Vcc) the flip-flop is set and the output goes high.
+   * - ``thres``
+     - Threshold input. When it rises above the upper reference (2/3 of Vcc) the flip-flop is reset and the output goes low.
+   * - ``ctrl``
+     - Control voltage: the node of the upper reference of the divider. Left open it sits at 2/3 of Vcc. Forcing a voltage on it moves both thresholds.
+   * - ``reset``
+     - Active-low reset. Below ``Vrst`` the output is forced low, whatever the other inputs do.
+   * - ``disch``
+     - Open-collector discharge pin, used to discharge the timing capacitor.
+   * - ``out``
+     - Output.
+   * - ``vcc`` and ``gnd``
+     - Supply pins.
 
-                      vcc
-                       |
-                      5k
-                       |------ ctrl   (2/3 Vcc, upper reference)
-                      5k
-                       |------ m      (1/3 Vcc, lower reference)
-                      5k
-                       |
-                      gnd
+**Internal structure**
 
-        thres  > V(ctrl)  : upper comparator   -> flip-flop RESET (output low)
-        trig   < V(m)     : lower comparator   -> flip-flop SET   (output high)
-        reset  < 0.7 V    : forces the output low (has priority)
-        Q = 1 : out = Vcc - Vdrop, discharge transistor OFF
-        Q = 0 : out = Vol,         discharge transistor ON (disch -> gnd, Rdis)
+Three equal resistors ``Rdiv`` (5 kΩ each) in series between ``vcc`` and ``gnd`` set the references. The upper reference is the voltage of the ``ctrl`` pin and the lower one is half of it:
 
-    The three internal 5 k resistors are real, so a voltage forced on the ctrl
-    pin moves both thresholds (V(ctrl) and V(ctrl)/2), exactly as in the chip.
-    The comparator inputs draw no current.  The flip-flop state changes only
-    when a time point is accepted (see ``accepting()``, like the Comparator and
-    the Thyristor), so the timing error is at most one time step: use a step
-    well below the period/pulse width.
+.. math::
 
-    Output: Thevenin source  (Vo - Vtarget)/Rout + Cout dVo/dt , with
-    Vtarget = Vcc - Vdrop (high) or Vol (low).  The supply current is the
-    divider current only (the output stage current is not drawn from vcc).
+   V_{upper} = V_{ctrl} \approx \frac{2}{3} V_{cc}, \qquad V_{lower} = \frac{V_{ctrl}}{2} \approx \frac{1}{3} V_{cc}
 
-    Parameters:
-        Rdiv (ohm)   each of the three divider resistors (5 k)
-        Vdrop (V)    output high drop below Vcc (1.5 V)
-        Vol (V)      output low level (0.1 V)
-        Rout (ohm)   output resistance (20)
-        Cout (F)     output capacitance, sets the edge time Rout*Cout (100 pF -> 2 ns)
-        Rdis (ohm)   discharge transistor on resistance (10), Roff when off (1e10)
-        Vrst (V)     reset threshold (0.7)
+The comparator inputs draw no current. The state of the flip-flop is decided as follows:
+
+.. list-table::
+   :header-rows: 1
+
+   * - Condition
+     - Effect
+   * - ``reset`` < ``Vrst``
+     - Output low (this condition has priority over the two below)
+   * - ``thres`` > V(ctrl)
+     - Flip-flop reset: output low
+   * - ``trig`` < V(ctrl) / 2
+     - Flip-flop set: output high
+   * - none of them
+     - The state is kept
+
+The two states of the flip-flop control the output and the discharge transistor:
+
+.. list-table::
+   :header-rows: 1
+
+   * - State
+     - ``out``
+     - ``disch``
+   * - Set (Q = 1)
+     - Vcc − ``Vdrop``
+     - Transistor off (``Roff``, 10 GΩ)
+   * - Reset (Q = 0)
+     - ``Vol``
+     - Transistor on: ``disch`` is connected to ``gnd`` through ``Rdis`` (10 Ω)
+
+**Attributes**
+
+* ``Rdiv`` (param): Value of each of the three divider resistors, default 5 kΩ.
+* ``Vdrop`` (param): Voltage drop of the output below Vcc in the high state, default 1.5 V.
+* ``Vol`` (param): Output voltage in the low state, default 0.1 V.
+* ``Rout`` and ``Cout`` (param): Output resistance (20 Ω) and output capacitance (100 pF) of the output stage. Their product, 2 ns, is the edge time of the output.
+* ``Rdis`` and ``Roff`` (param): On resistance (10 Ω) and off resistance (1e10 Ω) of the discharge transistor.
+* ``Vrst`` (param): Reset threshold, default 0.7 V.
+
+**Methods**
+
+* ``analog()``: Compares the inputs with the references, updates the flip-flop and drives the output and the discharge pin. The output is a Thévenin stage:
+
+  .. math::
+
+     I_o = \frac{V_o - V_{target}}{R_{out}} + C_{out}\,\frac{dV_o}{dt}, \qquad
+     V_{target} = \begin{cases} V_{cc} - V_{drop} & Q = 1 \\ V_{ol} & Q = 0 \end{cases}
+
+  The supply current is only the current of the divider.
+
+**Notes**
+
+The state of the flip-flop changes only at accepted time points, so the timing error is at most one time step. Use a step well below the period or pulse width you want to measure (for example with the ``max_step`` option of the transient analysis).
+
+For the usual circuits, with the thresholds at 1/3 and 2/3 of Vcc, the ideal timing is:
+
+* *Monostable* (one resistor R and one capacitor C): pulse width :math:`T = R C \ln 3 \approx 1.1\,R C`.
+* *Astable* (resistors R1 and R2 and capacitor C): :math:`t_{high} = (R_1+R_2)\,C \ln 2`, :math:`t_{low} = R_2\,C \ln 2`, frequency :math:`f \approx 1.44 / ((R_1 + 2R_2)\,C)`.
+
+The finite on resistance of the discharge transistor and the low level ``Vol`` shift the measured values slightly from these ideal ones.
 
 Used in the examples
 --------------------
