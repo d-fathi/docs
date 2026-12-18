@@ -8,7 +8,7 @@ in Python. This repository holds the source of the documentation, published at <
 * **PyAMS software** (the desktop application, the main product): window, schematic editor, symbol editor, analyses,
   live simulation, Python Manager, demos, shortcuts. Pages in `docs/software/`.
 * **Other ways to use PyAMS**, for people who prefer VS Code or their own Python scripts: the VS Code extension
-  and the `pyams-lib` Python library (modeling, simulation, solver options, the reference of the 90+ models, 40 examples).
+  and the `pyams-lib` Python library (modeling, simulation, solver options, the reference of the 130+ models, 40 examples).
 
 ## Links
 

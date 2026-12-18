@@ -1,6 +1,13 @@
 News
 ====
 
+PyAMS software 1.0.0
+--------------------
+
+* **Control library:** 43 block-diagram elements in volts (gain, integrator, derivative, sums, PID, transfer functions, mathematical functions, delay, sample and hold, converters and sources). See :doc:`models/control/index`.
+* **Formula element:** LaTeX formulas in circuits and symbols.
+* Probe **OP Run** now shows the voltage of every element.
+
 PyAMS software 0.9.0
 --------------------
 

@@ -4,7 +4,7 @@ Features
 PyAMS software
 --------------
 
-* **Schematic editor:** symbols library of 90+ elements, wires, buses, probes, HTML notes with formulas, copy and paste.
+* **Schematic editor:** symbols library of 130+ elements, wires, buses, probes, HTML notes with formulas, copy and paste.
   See :doc:`software/schematic`.
 * **Symbol editor:** draw your own symbols and link them to a Python model. See :doc:`software/symbols`.
 * **Analyses from the schematic:** DC sweep, time domain and AC, with a second sweep and solver options.
@@ -30,9 +30,9 @@ Modeling
 * Time derivative ``ddt(x)`` and integral ``idt(x)`` are available inside the equations.
 * No derivatives to code: the Jacobian is obtained automatically by finite differences of ``analog()``.
 * Parameters carry units and descriptions and accept engineering prefixes (``"C=100nF"``).
-* More than 90 built-in models: passive elements, controlled and independent sources, switches and relays, diodes, LED,
+* More than 130 built-in models: passive elements, controlled and independent sources, switches and relays, diodes, LED,
   thyristors, BJT, MOSFET, JFET, IGBT, op-amp, comparator, 555 timer, Laplace blocks, and digital and mixed-signal
-  models (gates, flip-flops, counters, registers, ADC, DAC).
+  models (gates, flip-flops, counters, registers, ADC, DAC), and the Control blocks of the software (gain, integrator, PID, transfer functions, mathematical functions, sources).
 * Digital pins (bit or bus) written in a Verilog-like ``digital()`` method, connected directly to analog parts.
 * Hierarchical models built from other models with ``subcircuit()``.
 

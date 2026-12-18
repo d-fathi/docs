@@ -10,8 +10,8 @@ PyAMS software
 
 The PyAMS software is the main way to use PyAMS. It is a desktop application for Windows and Linux with:
 
-* a **schematic editor** and a **symbol editor**, with a library of 90+ symbols (basic elements, sources,
-  semiconductors, analog ICs, digital and mixed-signal blocks);
+* a **schematic editor** and a **symbol editor**, with a library of 130+ symbols (basic elements, sources,
+  semiconductors, analog ICs, digital and mixed-signal blocks, control blocks);
 * **DC, transient and AC analyses**, with interactive waveforms and a logic viewer for digital signals and buses;
 * a **live simulation** with switches, sliders, LEDs, gauges and scopes;
 * a **Python editor** for the models, and a **Python Manager** that installs a private Python;

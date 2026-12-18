@@ -6,8 +6,8 @@ PyAMS software and the PyAMS library
 
 The software contains its own copy of the ``pyams`` library, so its models are the models of that copy.
 Since 0.3.0 the library (``pip install pyams-lib``) and the software have been released with the same version
-numbers (0.3.0 to 0.8.0; see :doc:`../release_history`). The software 0.9.0 contains the library as of
-11 December 2026, and ``pyams-lib`` 0.9.0 is not on PyPI yet, so the software can have models that the PyPI package
+numbers (0.3.0 to 0.8.0; see :doc:`../release_history`). The software 1.0.0 contains the library as of
+18 December 2026, and ``pyams-lib`` 0.8.1 is the last version on PyPI, so the software can have models that the PyPI package
 does not have: see the note on the page of each model.
 
 Software history
@@ -22,6 +22,9 @@ The complete list is in ``CHANGELOG.md`` of the repository https://github.com/d-
    * - Version
      - Date
      - Main changes
+   * - 1.0.0
+     - 2026-12-18
+     - Control library of block-diagram symbols (43 elements, see :doc:`/models/control/index`); Formula element (LaTeX) for circuits and symbols; probe OP Run fixed.
    * - 0.9.0
      - 2026-12-11
      - Python Manager; icon row and docked panels; description panel opens automatically; Support link.
@@ -54,3 +57,9 @@ These models are in the library of the software 0.9.0 and were not in ``pyams-li
 
 ``LED``, ``Gates3`` (``AND3``, ``OR3``, ``NAND3``, ``NOR3``), ``SwitchI``, ``SwitchSPST``, ``SwitchSPDT``,
 ``ADC_analog``, ``ADC_clocked``, ``DAC_analog``, ``DAC_clocked``. ``Switch``, ``SwitchV`` and ``Relay`` were also changed.
+
+The software 1.0.0 adds the 43 models of the Control library (see :doc:`/models/control/index`): ``Gain``, ``Integrator``,
+``Derivative``, ``Sum``, ``Sum3``, ``Saturation``, ``TF1``, ``TF2``, ``PID``, ``DeadZone``, ``Delay``, ``RateLimiter``,
+``SampleHold``, ``Hysteresis``, ``I2V``, ``V2I``, ``Mul``, ``Mul3``, ``Division``, ``Pow``, ``Exp``, ``Log``, ``Log10``,
+``Sin``, ``Cos``, ``Tan``, ``Atan``, ``Tanh``, ``Sqrt``, ``Abs``, ``Sign``, ``Min``, ``Max``, ``Step``, ``Ramp``,
+``Constant``, ``Time``, ``Sine``, ``Cosine``, ``Square``, ``Sawtooth``, ``Triangle`` and ``TanhStep``.

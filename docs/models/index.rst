@@ -13,7 +13,7 @@ PyAMS ships more than 90 ready-made models. Every model is a class of ``pyams.mo
 
 ``help(Resistor)`` prints the documentation of a model, including its equations.
 
-Every page of this section has the same parts: the way to create the model, its terminals, its parameters, its symbol in the PyAMS software, a description and the source code. The groups and the elements are in the order of the symbols library of the PyAMS software.
+Every page of this section has the same parts: the way to create the model, its terminals, its parameters, its symbol in the PyAMS software, a description and the source code. The groups and the elements are in the order of the symbols library of the PyAMS software. The Control groups are the blocks of block diagrams (gain, integrator, PID, transfer functions, mathematical functions and sources), all in volts.
 
 .. toctree::
    :maxdepth: 2
@@ -24,4 +24,7 @@ Every page of this section has the same parts: the way to create the model, its 
    ics/index
    mixed/index
    digital/index
+   control/index
+   control_math/index
+   control_source/index
    other/index

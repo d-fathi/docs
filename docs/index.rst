@@ -8,7 +8,7 @@ DC, transient and AC analyses with custom models.
 
 * **PyAMS software:** schematic capture, symbol design and waveform viewer
 * **Custom models** written as plain Python classes
-* **90+ ready-made models,** from resistors to MOSFETs, op-amps and logic gates
+* **130+ ready-made models,** from resistors to MOSFETs, op-amps, logic gates and control blocks
 * **Free and open source,** distributed under the MIT license
 
 .. image:: https://img.shields.io/pypi/v/pyams-lib.svg

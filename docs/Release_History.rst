@@ -55,4 +55,4 @@ Dates are the upload dates on PyPI. The version numbers of the library and of th
 PyAMS software
 --------------
 
-The history of the application (0.3.0 to 0.9.0) is in :doc:`software/versions`.
+The history of the application (0.3.0 to 1.0.0) is in :doc:`software/versions`.

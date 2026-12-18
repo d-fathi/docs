@@ -21,8 +21,8 @@ author = 'd.fathi'
 
 # The full version, including alpha/beta/rc tags
 # version of the pyams-lib package documented here (see PyPI)
-release = '0.9.0'
-version = '0.9.0'
+release = '1.0.0'
+version = '1.0.0'
 
 
 # -- General configuration ---------------------------------------------------

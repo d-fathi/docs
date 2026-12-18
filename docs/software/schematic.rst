@@ -27,6 +27,11 @@ Placing parts
         - Clock, gates, latches, flip-flops, counters, registers, multiplexers, adders...
       * - **Mixed-Signal**
         - ADC and DAC.
+      * - **Control**
+        - Block-diagram elements in volts: gain, integrator, derivative, sums, PID, transfer functions, saturation, delay,
+          sample and hold. Its sub-lists **Control/Math** (multiplier, division, power, Exp, Log, trigonometric functions...)
+          and **Control/Source** (step, ramp, constant, sine, square, sawtooth...) are in the same panel.
+          See :doc:`/models/control/index`.
 
 2. Click a symbol to pick it up and click in the drawing to place it. The symbols of the *Project*
    category come from the ``.sym`` files of the folder of the circuit.
