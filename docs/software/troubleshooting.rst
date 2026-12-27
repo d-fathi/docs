@@ -4,6 +4,12 @@ Troubleshooting
 Python is not found
 -------------------
 
+The status bar shows that Python is not found:
+
+.. figure:: img/status_missing.png
+   :width: 70%
+   :align: center
+
 The status bar shows that Python is not found. Click the Python indicator, or use **Tools > Set Python Path...**, and
 choose the ``python`` (``python.exe`` on Windows) of an installation that has ``numpy`` and ``matplotlib``. **Tools > Check
 Python Environment** shows what the application detects. If you have no Python, install one with the
@@ -46,6 +52,15 @@ A project model is not found
 
 The folder of the open file is the project. Save the circuit first, and keep the Python file of the model in the same
 folder (or in a sub-folder).
+
+The live simulation does not move
+---------------------------------
+
+* A circuit without any widget, scope channel or probe bound to the model runs a *Demo* (see :doc:`live`). Add a scope
+  and name its signals.
+* ``(too slow)`` in the panel: increase the *Step* or choose a lower *Speed*.
+* The *Current flow* dots do not appear: press **Stop** and **Run** again after tick the box, and check that the
+  panel does not show a warning.
 
 Report a problem
 ----------------

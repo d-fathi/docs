@@ -7,6 +7,19 @@ computer, when you do not want to change the system Python, or when pip does not
 Python in use
 -------------
 
+.. figure:: img/python_manager.png
+   :width: 70%
+   :align: center
+
+   The Python Manager with a working Python: the version, the interpreter, how it was selected, and the versions of
+   ``pip``, ``numpy`` and ``matplotlib``.
+
+The top of the window shows the interpreter in use. When no Python works, it says so and the installation below is the way to fix it:
+
+.. figure:: img/python_manager_none.png
+   :width: 70%
+   :align: center
+
 The top of the window shows the interpreter in use. **Use automatic detection** returns to the automatic choice, and
 **Refresh** checks again.
 

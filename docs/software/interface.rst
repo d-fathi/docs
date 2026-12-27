@@ -1,6 +1,31 @@
 The window
 ==========
 
+PyAMS has one window with an **icon row**, a **tab bar**, up to four **side panels** and the **drawing area**.
+This page names each part.
+
+.. figure:: img/window_annotated.png
+   :width: 100%
+   :align: center
+
+   The main window with a circuit open. The numbers are explained below.
+
+.. list-table::
+   :widths: 6 94
+
+   * - **1**
+     - The **icon row**: file and edit commands, then the tools of the drawing.
+   * - **2**
+     - The **tab bar**: one tab per open file.
+   * - **3**
+     - A **side panel**: here the *Symbols Library*.
+   * - **4**
+     - A second side panel, docked beside the first: here the *Properties* of the selected part.
+   * - **5**
+     - The **drawing area**, where the circuit, the notes and the plots are.
+   * - **6**
+     - The **status bar**: the file, the position of the pointer, the zoom and the Python in use.
+
 Start page
 ----------
 
@@ -12,12 +37,24 @@ Tabs
 
 Every file opens in its own tab. A dot on a tab means that the file has unsaved changes. Use
 **Ctrl+Tab** and **Ctrl+Shift+Tab** to move between tabs, and **Ctrl+W** to close the active one. The **+** button
-at the end of the tab bar creates a new circuit or symbol.
+at the end of the tab bar creates a new circuit or symbol. The tabs can be dragged to change their order.
+
+.. note::
+
+   An example opened from the Start page is a *copy*: it opens as an untitled file, but it is not shown as
+   modified, so closing it without any edit asks nothing. The bundled file is never changed.
 
 Icon row
 --------
 
-One row of icons sits above the tabs:
+One row of icons sits above the tabs.
+
+.. figure:: img/icon_row.png
+   :width: 100%
+   :align: center
+
+   The icon row of a circuit: File, Edit, then the drawing tools (symbols, wires, text, shapes, notes,
+   analysis, live scope...).
 
 * **File:** New, Open, Save, Save As, Close.
 * **Edit:** Undo, Redo, Cut, Copy, Paste.
@@ -26,7 +63,7 @@ One row of icons sits above the tabs:
 
 The icons follow the state of the document: Cut and Copy are enabled only while something is selected, Paste only
 when the clipboard holds a part of a schematic, Undo and Redo follow the history, and the Save icons are
-disabled on the Start page.
+disabled on the Start page. The tool in use is shown pressed. Hover an icon to see its name and its key.
 
 Side panels
 -----------
@@ -50,13 +87,27 @@ Four panels are docked on the left, beside the drawing, which shrinks to the rem
      - Controls of the live simulation (see :doc:`live`).
 
 Click the button of a panel to open or close it. Hold **Shift** or **Ctrl** while clicking to open several
-panels side by side.
+panels side by side, as in the figure above (the Symbols and the Properties panels).
+
+.. figure:: img/symbols_panel.png
+   :width: 38%
+   :align: center
+
+   The **Symbols** panel with the category *Semiconductor* chosen.
+
+The **Properties** panel changes with the selection. Select a part to see its reference, its model and its
+parameters; select a wire to see its colour and its net name; select an analysis block to see its settings;
+select nothing to see the properties of the page.
 
 Status bar
 ----------
 
-The status bar shows the Python in use. Click it to choose the interpreter or open the
-:doc:`Python Manager <python_manager>`.
+The status bar shows the file, the position of the pointer, the zoom and the Python in use. Click the Python indicator to
+choose the interpreter or open the :doc:`Python Manager <python_manager>`.
+
+.. figure:: img/status_ok.png
+   :width: 70%
+   :align: center
 
 Menus
 -----

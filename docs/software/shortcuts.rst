@@ -31,6 +31,12 @@ Application
    * - **Ctrl+R**
      - Reload the editor
 
+The keys of the tools are shown in the icon row when you hover an icon:
+
+.. figure:: img/icon_row.png
+   :width: 100%
+   :align: center
+
 Editor tools
 ------------
 
